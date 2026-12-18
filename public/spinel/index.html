@@ -1,0 +1,808 @@
+<!DOCTYPE html><html lang="es" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spinel — Tu cuaderno digital sin conexión</title>
+  <meta name="theme-color" content="#10131C">
+  <script>
+    // Hereda el tema del portafolio (misma clave de localStorage) antes del primer pintado.
+    (function () {
+      var root = document.documentElement;
+      var theme = "dark";
+      try {
+        var stored = localStorage.getItem("deveamar-theme");
+        if (stored !== "light" && stored !== "dark") {
+          stored = localStorage.getItem("spinel-theme");
+        }
+        if (stored === "light" || stored === "dark") theme = stored;
+      } catch (e) {}
+      root.classList.toggle("dark", theme === "dark");
+      root.style.colorScheme = theme;
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'dry-purple': '#6E63F6',
+        'dry-purple-soft': '#E3DFFF',
+        'dry-purple-deep': '#262134',
+        'note-gold': '#F7DF67',
+        'note-gold-soft': '#FFF1B8',
+        'light-primary': '#5143D8',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#6A5FF2',
+        'light-on-primary-container': '#FFFBFF',
+        'light-secondary': '#262134',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E8DEF9',
+        'light-on-secondary-container': '#332D41',
+        'light-tertiary': '#6D5E00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F7DF67',
+        'light-on-tertiary-container': '#393000',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-surface': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F3FF',
+        'light-surface-container': '#ECEDFB',
+        'light-surface-container-high': '#E6E7F5',
+        'light-on-surface': '#191B25',
+        'light-on-surface-variant': '#474555',
+        'light-outline': '#777586',
+        'light-outline-variant': '#C8C4D7',
+        'dark-primary': '#C4C0FF',
+        'dark-on-primary': '#2300A3',
+        'dark-primary-container': '#8981FF',
+        'dark-on-primary-container': '#050032',
+        'dark-secondary': '#CBC2DC',
+        'dark-on-secondary': '#332D41',
+        'dark-secondary-container': '#322F4C',
+        'dark-on-secondary-container': '#E8DEF9',
+        'dark-tertiary': '#DDC751',
+        'dark-on-tertiary': '#393000',
+        'dark-tertiary-container': '#4A3F00',
+        'dark-on-tertiary-container': '#FBE36A',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-surface': '#10131C',
+        'dark-surface-container-lowest': '#0B0E17',
+        'dark-surface-container-low': '#191B25',
+        'dark-surface-container': '#1D1F29',
+        'dark-surface-container-high': '#272A34',
+        'dark-on-surface': '#E1E1EF',
+        'dark-on-surface-variant': '#C8C4D7',
+        'dark-outline': '#918FA0',
+        'dark-outline-variant': '#474555',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'device': '36px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Jost"', 'sans-serif'],
+        'headline': ['"Jost"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '23px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'type-cycle': '350ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'type-cycle': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'type-cycle': 'cubic-bezier(0.4, 0, 0.2, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,600;1,400;1,600&amp;family=Jost:ital,wght@0,600;0,700;1,600;1,700&amp;family=Playfair+Display:ital,wght@0,700;1,700&amp;family=Source+Code+Pro:ital,wght@0,600;0,700;1,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .font-cycle-serif { font-family: "Playfair Display", serif; }
+    .font-cycle-mono { font-family: "Source Code Pro", monospace; }
+    .font-cycle-sans { font-family: "Instrument Sans", sans-serif; }
+    .font-cycle-display { font-family: "Jost", sans-serif; }
+    .phone-mockup {
+      position: relative;
+      aspect-ratio: 1076 / 1628;
+      transform-style: preserve-3d;
+      transition: transform 350ms cubic-bezier(0.2, 0, 0, 1);
+      filter: drop-shadow(0 24px 32px rgba(25, 27, 37, 0.22));
+    }
+    .phone-3d-right { transform: perspective(1100px) rotateY(-14deg) rotateX(5deg); }
+    .phone-3d-left { transform: perspective(1100px) rotateY(14deg) rotateX(5deg); }
+    .phone-3d-companion { transform: perspective(1100px) rotateY(-20deg) rotateX(6deg) translateY(20px); }
+    .phone-screen { position: absolute; top: 2.5%; bottom: 5.8%; left: 18.0%; right: 17.3%; border-radius: 11% / 5.5%; overflow: hidden; }
+    .phone-frame-overlay { position: relative; z-index: 10; width: 100%; height: 100%; display: block; pointer-events: none; user-select: none; }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body transition-colors duration-surface-enter ease-surface-enter antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 bg-light-surface/95 dark:bg-dark-surface/95 border-b border-light-outline-variant/40 dark:border-dark-outline-variant/40">
+    <div class="max-w-6xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
+      <a href="#inicio" class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-dry-purple rounded-sm">
+        <span class="w-9 h-9 rounded-md bg-light-secondary dark:bg-dry-purple flex items-center justify-center text-light-on-secondary dark:text-light-on-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu_book</span>
+        </span>
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface tracking-tight">Spinel</span>
+      </a>
+
+      <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-gutter-lg">
+        <a href="#funcionalidades" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Funcionalidades</span>
+        </a>
+        <a href="#personalizacion" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Personalización</span>
+        </a>
+        <a href="#herramientas" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Herramientas</span>
+        </a>
+        <a href="#configuracion" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Configuración</span>
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <!-- Theme Toggle matching Spinel's own Sun/Moon segmented pill -->
+        <div role="group" aria-label="Tema de la página" class="inline-flex items-center p-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60">
+          <button id="theme-light-btn" type="button" aria-label="Activar tema claro" aria-pressed="true" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface-container-lowest dark:bg-transparent text-light-on-surface dark:text-dark-on-surface-variant shadow-sm dark:shadow-none transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">light_mode</span>
+          </button>
+          <button id="theme-dark-btn" type="button" aria-label="Activar tema oscuro" aria-pressed="false" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-transparent dark:bg-dark-secondary-container text-light-on-surface-variant dark:text-dark-on-secondary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dark_mode</span>
+          </button>
+        </div>
+
+        <!-- COMPONENT: button-with-icon -->
+        <a href="#descargar" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-light-secondary dark:bg-dry-purple text-light-on-secondary dark:text-dark-on-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary dark:hover:bg-dark-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dry-purple">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">download</span>
+          <span data-design-text-token="label-lg">Descargar</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- SECTION 1: HERO / PRESENTACIÓN -->
+    <section id="inicio" class="py-section-sm md:py-section-lg border-b border-light-outline-variant/30 dark:border-dark-outline-variant/30">
+      <div class="max-w-6xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <!-- Hero Copy -->
+        <div class="lg:col-span-6 flex flex-col items-start gap-gutter-lg">
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+            Spinel te da la
+            <span class="relative inline-block mx-1 px-2 py-0.5 rounded-sm bg-dry-purple-soft dark:bg-dark-secondary-container text-light-primary dark:text-dark-primary">
+              <!-- Left selection caret -->
+              <span aria-hidden="true" class="absolute left-0 top-0 bottom-0 w-0.5 bg-dry-purple">
+                <span class="absolute -bottom-2.5 -left-1.5 w-3.5 h-3.5 rounded-full bg-dry-purple border-2 border-light-surface dark:border-dark-surface"></span>
+              </span>
+              <span id="welcome-word" class="inline-block font-cycle-display font-bold not-italic transition-opacity duration-type-cycle ease-type-cycle">bienvenida</span>
+              <!-- Right selection caret -->
+              <span aria-hidden="true" class="absolute right-0 top-0 bottom-0 w-0.5 bg-dry-purple">
+                <span class="absolute -bottom-2.5 -right-1.5 w-3.5 h-3.5 rounded-full bg-dry-purple border-2 border-light-surface dark:border-dark-surface"></span>
+              </span>
+            </span>
+          </h1>
+
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-prose">
+            Este es tu cuaderno digital. Guarda notas, tareas, imágenes, audio, ubicaciones y códigos en un mismo lugar, sin conexión y bajo tu control.
+          </p>
+
+          <div id="descargar" class="flex flex-wrap items-center gap-gutter-md pt-gutter-sm">
+            <!-- COMPONENT: button-with-icon -->
+            <button id="download-hero-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-secondary dark:bg-dry-purple text-light-on-secondary dark:text-dark-on-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary dark:hover:bg-dark-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dry-purple active:scale-95 shadow-md">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">download</span>
+              <span data-design-text-token="label-lg">Descargar Spinel</span>
+            </button>
+
+            <a href="#funcionalidades" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change hover:border-dry-purple">
+              <span data-design-text-token="label-lg">Explorar funciones</span>
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_downward</span>
+            </a>
+          </div>
+
+          <p id="download-feedback" hidden class="font-label text-label-lg text-light-primary dark:text-dark-primary flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+            <span>Spinel v1.0 para Android (APK) listo para instalar sin conexión.</span>
+          </p>
+        </div>
+
+        <!-- Real Mobile Mockups -->
+        <div class="lg:col-span-6 flex items-center justify-center gap-gutter-md">
+          <!-- Primary Phone Frame -->
+          <div class="phone-mockup phone-3d-right w-72 sm:w-80" data-base-ry="-14" data-base-rx="5">
+            <div class="phone-screen bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+              <img id="hero-phone-primary" src="images/image_1.png" data-light-src="screens/light-20261217_112908.jpg" data-dark-src="screens/dark-20261217_234659.jpg" alt="Pantalla principal de Spinel mostrando la nota de bienvenida y pestañas" class="themed-phone-img w-full h-full object-cover object-top block">
+            </div>
+            <img src="images/image_2.png" alt aria-hidden="true" class="phone-frame-overlay">
+          </div>
+
+          <!-- Secondary Companion Phone Frame -->
+          <div class="hidden sm:block phone-mockup phone-3d-companion w-56" data-base-ry="-20" data-base-rx="6">
+            <div class="phone-screen bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+              <img src="images/image_3.png" data-light-src="screens/light-20261217_113121.jpg" data-dark-src="screens/dark-20261217_234651.jpg" alt="Vista de entrada en Spinel con lista de tareas interactiva" class="themed-phone-img w-full h-full object-cover object-top block">
+            </div>
+            <img src="images/image_2.png" alt aria-hidden="true" class="phone-frame-overlay">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: FUNCIONALIDADES -->
+    <section id="funcionalidades" class="py-section-sm md:py-section-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-outline-variant/30 dark:border-dark-outline-variant/30">
+      <div class="max-w-6xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <!-- Phone Preview -->
+        <div class="lg:col-span-5 flex justify-center order-2 lg:order-1">
+          <div class="phone-mockup phone-3d-left w-72 sm:w-80" data-base-ry="14" data-base-rx="5">
+            <div class="phone-screen bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+              <img id="features-phone-img" src="images/image_1.png" data-light-src="screens/light-20261217_112908.jpg" data-dark-src="screens/dark-20261217_234659.jpg" alt="Vista de funcionalidades de Spinel" class="themed-phone-img w-full h-full object-cover object-top block">
+            </div>
+            <img src="images/image_2.png" alt aria-hidden="true" class="phone-frame-overlay">
+          </div>
+        </div>
+
+        <!-- Feature Selector -->
+        <div class="lg:col-span-7 flex flex-col gap-gutter-lg order-1 lg:order-2">
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary">Funcionalidades</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+              Todo tu cuaderno organizado sin depender de internet
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-prose">
+              Centraliza notas rápidas, listas de tareas, grabaciones de audio, imágenes, ubicaciones y códigos QR. Toca cada vista para verla en el teléfono.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-stretch">
+            <button type="button" data-feature-light-src="screens/light-20261217_112908.jpg" data-feature-dark-src="screens/dark-20261217_234659.jpg" data-feature-alt="Pestaña Todo con buscador de entradas" class="feature-tab text-left h-full p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border-2 border-dry-purple flex flex-col gap-gutter-xs transition-colors duration-state-change">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-lg text-dry-purple" aria-hidden="true">dashboard</span>
+                <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Todo y búsqueda</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Encuentra cualquier entrada al instante con el buscador integrado y vista previa de secciones.
+              </p>
+            </button>
+
+            <button type="button" data-feature-light-src="screens/light-20261217_112928.jpg" data-feature-dark-src="screens/dark-20261217_234205.jpg" data-feature-alt="Pestaña Fijados para notas prioritarias" class="feature-tab text-left h-full p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 hover:border-dry-purple flex flex-col gap-gutter-xs transition-colors duration-state-change">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-lg text-dry-purple" aria-hidden="true">push_pin</span>
+                <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Fijados</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Mantén tus notas más importantes siempre arriba para consultarlas en un toque.
+              </p>
+            </button>
+
+            <button type="button" data-feature-light-src="screens/light-20261217_112953.jpg" data-feature-dark-src="screens/dark-20261217_234151.jpg" data-feature-alt="Carpetas Apuntes, Trabajo, Escuela y Gym" class="feature-tab text-left h-full p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 hover:border-dry-purple flex flex-col gap-gutter-xs transition-colors duration-state-change">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-lg text-dry-purple" aria-hidden="true">folder</span>
+                <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Carpetas</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Separa Apuntes, Trabajo, Escuela y Gym o crea carpetas nuevas con contador automático.
+              </p>
+            </button>
+
+            <button type="button" data-feature-light-src="screens/light-20261217_113106.jpg" data-feature-dark-src="screens/dark-20261217_234211.jpg" data-feature-alt="Papelera de reciclaje en Spinel" class="feature-tab text-left h-full p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 hover:border-dry-purple flex flex-col gap-gutter-xs transition-colors duration-state-change">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-title-lg text-dry-purple" aria-hidden="true">delete</span>
+                <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Papelera segura</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Recupera entradas eliminadas accidentalmente antes de borrarlas de forma definitiva.
+              </p>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: PERSONALIZACIÓN -->
+    <section id="personalizacion" class="py-section-sm md:py-section-lg border-b border-light-outline-variant/30 dark:border-dark-outline-variant/30">
+      <div class="max-w-6xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary">Personalización</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+              Edita cada sección a tu manera y destaca lo esencial
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-prose">
+              Reordena bloques de texto y listas de tareas, aplica formato con un toque y resalta palabras clave con marcadores de color.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 gap-gutter-md">
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 shadow-sm flex items-start gap-gutter-md">
+              <span class="w-10 h-10 shrink-0 rounded-md bg-dry-purple-soft dark:bg-dark-secondary-container text-light-primary dark:text-dark-primary flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">format_bold</span>
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Barra de estilo completa</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  Negrita, cursiva, subrayado, tachado, listas numeradas, viñetas, tamaño de fuente y paleta de resaltado en la parte inferior del editor.
+                </p>
+              </div>
+            </article>
+
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 shadow-sm flex items-start gap-gutter-md">
+              <span class="w-10 h-10 shrink-0 rounded-md bg-note-gold-soft dark:bg-dark-tertiary-container text-light-on-tertiary-container dark:text-dark-on-tertiary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">palette</span>
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Colores de nota y resaltados</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                  Asigna un color a cada entrada y decide si verlo como un punto discreto o en toda la tarjeta, además de subrayar palabras clave en amarillo.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 flex items-center justify-center gap-gutter-md">
+          <div class="phone-mockup phone-3d-right w-72 sm:w-80" data-base-ry="-14" data-base-rx="5">
+            <div class="phone-screen bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+              <img src="images/image_4.png" data-light-src="screens/light-20261217_113205.jpg" data-dark-src="screens/dark-20261217_234253.jpg" alt="Editor de texto enriquecido de Spinel con selección y barra de formato" class="themed-phone-img w-full h-full object-cover object-top block">
+            </div>
+            <img src="images/image_2.png" alt aria-hidden="true" class="phone-frame-overlay">
+          </div>
+
+          <div class="hidden sm:block phone-mockup phone-3d-companion w-56" data-base-ry="-20" data-base-rx="6">
+            <div class="phone-screen bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+              <img src="images/image_5.png" data-light-src="screens/light-20261217_113254.jpg" data-dark-src="screens/dark-20261217_234659.jpg" alt="Tarjeta de entrada en Spinel con palabra resaltada en amarillo" class="themed-phone-img w-full h-full object-cover object-top block">
+            </div>
+            <img src="images/image_2.png" alt aria-hidden="true" class="phone-frame-overlay">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: HERRAMIENTAS -->
+    <section id="herramientas" class="py-section-sm md:py-section-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-outline-variant/30 dark:border-dark-outline-variant/30">
+      <div class="max-w-6xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-5 flex justify-center order-2 lg:order-1">
+            <div class="phone-mockup phone-3d-left w-72 sm:w-80" data-base-ry="14" data-base-rx="5">
+              <div class="phone-screen bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+                <img src="images/image_6.png" data-light-src="screens/light-20261217_113232.jpg" data-dark-src="screens/dark-20261217_234308.jpg" alt="Pantalla de Herramientas integradas de Spinel" class="themed-phone-img w-full h-full object-cover object-top block">
+              </div>
+              <img src="images/image_2.png" alt aria-hidden="true" class="phone-frame-overlay">
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md order-1 lg:order-2">
+            <div class="flex items-center gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary">Herramientas</span>
+              <!-- COMPONENT: badge-numeric -->
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-6 h-6 px-gutter-sm rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm tabular-nums">
+                <span data-design-text-token="label-sm">11</span>
+              </span>
+            </div>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+              11 utilidades prácticas listas dentro de tu cuaderno
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-prose">
+              Resuelve cálculos, escanea códigos, graba o transcribe audio y protege entradas sin instalar apps adicionales ni salir de Spinel.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-md items-stretch">
+          <article class="h-full p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <span class="w-12 h-12 rounded-md bg-light-surface-container dark:bg-dark-surface-container-high p-2.5 flex items-center justify-center shrink-0">
+                <img src="images/image_7.png" alt aria-hidden="true" class="w-full h-full object-contain">
+              </span>
+              <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-primary dark:text-dark-primary font-label text-label-sm">NUEVO</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Calculadora de porcentaje</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Calcula el porcentaje de un número al instante.</p>
+            </div>
+          </article>
+
+          <article class="h-full p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <span class="w-12 h-12 rounded-md bg-light-surface-container dark:bg-dark-surface-container-high p-2.5 flex items-center justify-center shrink-0">
+                <img src="images/image_8.png" alt aria-hidden="true" class="w-full h-full object-contain">
+              </span>
+              <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-primary dark:text-dark-primary font-label text-label-sm">NUEVO</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Conversor de unidades</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Convierte unidades de distancia o de masa.</p>
+            </div>
+          </article>
+
+          <article class="h-full p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <span class="w-12 h-12 rounded-md bg-light-surface-container dark:bg-dark-surface-container-high p-2.5 flex items-center justify-center shrink-0">
+                <img src="images/image_9.png" alt aria-hidden="true" class="w-full h-full object-contain">
+              </span>
+              <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-primary dark:text-dark-primary font-label text-label-sm">NUEVO</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Contador de efectivo</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Cuenta billetes por denominación y calcula el total.</p>
+            </div>
+          </article>
+
+          <article class="h-full p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <span class="w-12 h-12 rounded-md bg-light-surface-container dark:bg-dark-surface-container-high p-2.5 flex items-center justify-center shrink-0">
+                <img src="images/image_10.png" alt aria-hidden="true" class="w-full h-full object-contain">
+              </span>
+              <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-primary dark:text-dark-primary font-label text-label-sm">NUEVO</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Generador de contraseñas</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Crea contraseñas seguras con letras, números y símbolos.</p>
+            </div>
+          </article>
+
+          <article class="h-full p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <span class="w-12 h-12 rounded-md bg-light-surface-container dark:bg-dark-surface-container-high p-2.5 flex items-center justify-center shrink-0">
+                <img src="images/image_11.png" alt aria-hidden="true" class="w-full h-full object-contain">
+              </span>
+              <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-primary dark:text-dark-primary font-label text-label-sm">NUEVO</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Mapa de ubicaciones</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Visualiza las ubicaciones guardadas y calcula rutas hasta ellas.</p>
+            </div>
+          </article>
+
+          <article class="h-full p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <span class="w-12 h-12 rounded-md bg-light-surface-container dark:bg-dark-surface-container-high p-2.5 flex items-center justify-center shrink-0">
+                <img src="images/image_12.png" alt aria-hidden="true" class="w-full h-full object-contain">
+              </span>
+              <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-primary dark:text-dark-primary font-label text-label-sm">NUEVO</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Escáner QR</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Escanea códigos QR y guarda el resultado en una nota.</p>
+            </div>
+          </article>
+
+          <article class="h-full p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <span class="w-12 h-12 rounded-md bg-light-surface-container dark:bg-dark-surface-container-high p-2.5 flex items-center justify-center shrink-0">
+                <img src="images/image_13.png" alt aria-hidden="true" class="w-full h-full object-contain">
+              </span>
+              <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-primary dark:text-dark-primary font-label text-label-sm">NUEVO</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Escáner de códigos</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Lee códigos de barras y guarda el valor en una nota.</p>
+            </div>
+          </article>
+
+          <article class="h-full p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <span class="w-12 h-12 rounded-md bg-light-surface-container dark:bg-dark-surface-container-high p-2.5 flex items-center justify-center shrink-0">
+                <img src="images/image_14.png" alt aria-hidden="true" class="w-full h-full object-contain">
+              </span>
+              <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-primary dark:text-dark-primary font-label text-label-sm">NUEVO</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Generador QR</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Crea tu propio código QR personalizado y guárdalo en una nota.</p>
+            </div>
+          </article>
+
+          <article class="h-full p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <span class="w-12 h-12 rounded-md bg-light-surface-container dark:bg-dark-surface-container-high p-2.5 flex items-center justify-center shrink-0">
+                <img src="images/image_15.png" alt aria-hidden="true" class="w-full h-full object-contain">
+              </span>
+              <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-primary dark:text-dark-primary font-label text-label-sm">NUEVO</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Grabación de audio</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Graba notas de voz y administra tus grabaciones.</p>
+            </div>
+          </article>
+
+          <article class="h-full p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <span class="w-12 h-12 rounded-md bg-light-surface-container dark:bg-dark-surface-container-high p-2.5 flex items-center justify-center shrink-0">
+                <img src="images/image_16.png" alt aria-hidden="true" class="w-full h-full object-contain">
+              </span>
+              <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-primary dark:text-dark-primary font-label text-label-sm">NUEVO</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Transcripción en tiempo real</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Transcribe tu voz en tiempo real y guárdala como nota.</p>
+            </div>
+          </article>
+
+          <article class="h-full p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <span class="w-12 h-12 rounded-md bg-light-surface-container dark:bg-dark-surface-container-high p-2.5 flex items-center justify-center shrink-0">
+                <img src="images/image_17.png" alt aria-hidden="true" class="w-full h-full object-contain">
+              </span>
+              <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-primary dark:text-dark-primary font-label text-label-sm">NUEVO</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Caja fuerte</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Accede a las entradas protegidas con contraseña o huella.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: CONFIGURACIONES -->
+    <section id="configuracion" class="py-section-sm md:py-section-lg border-b border-light-outline-variant/30 dark:border-dark-outline-variant/30">
+      <div class="max-w-6xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary">Configuración y privacidad</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+              Control total sobre apariencia, entradas y seguridad
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-prose">
+              Ajusta cómo se comporta Spinel al crear nuevas notas y protege tus apuntes privados con biometría o contraseña.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-md">
+            <div class="p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-1.5 h-4 rounded-full bg-dry-purple" aria-hidden="true"></span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Apariencia</h3>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Elige entre tema claro y tema oscuro en un solo toque para leer y escribir cómodo de día o de noche.
+              </p>
+            </div>
+
+            <div class="p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-1.5 h-4 rounded-full bg-dry-purple" aria-hidden="true"></span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Entradas</h3>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Configura el color de notas (Punto o Todo), fija entradas nuevas automáticamente, protégelas en la caja fuerte o define un título predeterminado.
+              </p>
+            </div>
+
+            <div class="p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-1.5 h-4 rounded-full bg-dry-purple" aria-hidden="true"></span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Seguridad</h3>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                Activa el bloqueo al iniciar para pedir contraseña o huella dactilar cada vez que abras Spinel.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 flex justify-center">
+          <div class="phone-mockup phone-3d-right w-72 sm:w-80" data-base-ry="-14" data-base-rx="5">
+            <div class="phone-screen bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+              <img id="settings-phone-img" src="images/image_18.png" data-light-src="screens/light-20261217_113243.jpg" data-dark-src="screens/dark-20261217_234617.jpg" alt="Pantalla de Configuración de Spinel mostrando Apariencia, Entradas y Seguridad" class="themed-phone-img w-full h-full object-cover object-top block">
+            </div>
+            <img src="images/image_2.png" alt aria-hidden="true" class="phone-frame-overlay">
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="py-section-sm bg-light-surface-container-low dark:bg-dark-surface-container-lowest">
+    <div class="max-w-6xl mx-auto px-page-margin flex flex-col sm:flex-row items-center justify-between gap-gutter-lg">
+      <div class="flex flex-col items-center sm:items-start gap-gutter-xs text-center sm:text-left">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-7 h-7 rounded-sm bg-light-secondary dark:bg-dry-purple flex items-center justify-center text-light-on-secondary dark:text-light-on-primary">
+            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">menu_book</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Spinel</span>
+        </div>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          Tu cuaderno digital privado, ligero y sin conexión.
+        </p>
+      </div>
+
+      <!-- COMPONENT: button-with-icon -->
+      <div class="flex flex-wrap items-center justify-center gap-gutter-sm">
+        <a href="../" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change hover:border-dry-purple focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dry-purple">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg">Volver al portafolio</span>
+        </a>
+        <a href="#inicio" id="back-to-top-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-secondary dark:bg-dark-primary text-light-on-secondary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary dark:hover:bg-dark-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dry-purple">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_upward</span>
+          <span data-design-text-token="label-lg">Volver al principio</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // 1. Cycling "bienvenida" style (italic, bold, font family) every 10 seconds
+      var wordEl = document.getElementById('welcome-word');
+      var labelEl = document.getElementById('welcome-style-label');
+      var styles = [
+        { cls: 'font-cycle-display font-bold not-italic', desc: 'Jost · Bold (cambia cada 10 s)' },
+        { cls: 'font-cycle-serif font-bold italic', desc: 'Playfair Display · Bold Italic (cambia cada 10 s)' },
+        { cls: 'font-cycle-mono font-bold not-italic', desc: 'Source Code Pro · Bold (cambia cada 10 s)' },
+        { cls: 'font-cycle-sans font-semibold italic', desc: 'Instrument Sans · Italic (cambia cada 10 s)' }
+      ];
+      var idx = 0;
+
+      setInterval(function () {
+        idx = (idx + 1) % styles.length;
+        if (wordEl) {
+          wordEl.className = 'inline-block transition-opacity duration-type-cycle ease-type-cycle ' + styles[idx].cls;
+        }
+        if (labelEl) {
+          labelEl.textContent = 'Estilo activo: ' + styles[idx].desc;
+        }
+      }, 10000);
+
+      // 2. Tema claro/oscuro sincronizado con el portafolio (clave deveamar-theme)
+      var THEME_KEY = 'deveamar-theme';
+      var root = document.documentElement;
+      var lightBtn = document.getElementById('theme-light-btn');
+      var darkBtn = document.getElementById('theme-dark-btn');
+      var themeMeta = document.querySelector('meta[name="theme-color"]');
+
+      function applyTheme(isDark, persist) {
+        if (isDark) {
+          root.classList.add('dark');
+        } else {
+          root.classList.remove('dark');
+        }
+        root.style.colorScheme = isDark ? 'dark' : 'light';
+        if (themeMeta) {
+          themeMeta.setAttribute('content', isDark ? '#10131C' : '#FAF8FF');
+        }
+        if (lightBtn && darkBtn) {
+          lightBtn.setAttribute('aria-pressed', String(!isDark));
+          darkBtn.setAttribute('aria-pressed', String(isDark));
+        }
+        var themedImages = document.querySelectorAll('.themed-phone-img');
+        themedImages.forEach(function (img) {
+          var nextSrc = isDark ? img.getAttribute('data-dark-src') : img.getAttribute('data-light-src');
+          if (nextSrc) img.setAttribute('src', nextSrc);
+        });
+        if (persist) {
+          try {
+            localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+            localStorage.setItem('spinel-theme', isDark ? 'dark' : 'light');
+          } catch (e) {}
+        }
+      }
+
+      applyTheme(root.classList.contains('dark'), false);
+
+      if (lightBtn) {
+        lightBtn.addEventListener('click', function () { applyTheme(false, true); });
+      }
+      if (darkBtn) {
+        darkBtn.addEventListener('click', function () { applyTheme(true, true); });
+      }
+
+      window.addEventListener('storage', function (event) {
+        if (event.key === THEME_KEY && (event.newValue === 'light' || event.newValue === 'dark')) {
+          applyTheme(event.newValue === 'dark', false);
+        }
+      });
+
+      // 3. Interactive feature tabs swapping phone screenshot (respecting active theme)
+      var featureTabs = document.querySelectorAll('.feature-tab');
+      var featuresPhoneImg = document.getElementById('features-phone-img');
+
+      featureTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var lightSrc = tab.getAttribute('data-feature-light-src');
+          var darkSrc = tab.getAttribute('data-feature-dark-src');
+          var alt = tab.getAttribute('data-feature-alt');
+          if (featuresPhoneImg && lightSrc && darkSrc) {
+            featuresPhoneImg.setAttribute('data-light-src', lightSrc);
+            featuresPhoneImg.setAttribute('data-dark-src', darkSrc);
+            var isDark = root.classList.contains('dark');
+            featuresPhoneImg.setAttribute('src', isDark ? darkSrc : lightSrc);
+            if (alt) featuresPhoneImg.setAttribute('alt', alt);
+          }
+          featureTabs.forEach(function (other) {
+            other.classList.remove('border-2', 'border-dry-purple');
+            other.classList.add('border', 'border-light-outline-variant/50', 'dark:border-dark-outline-variant/50');
+          });
+          tab.classList.remove('border', 'border-light-outline-variant/50', 'dark:border-dark-outline-variant/50');
+          tab.classList.add('border-2', 'border-dry-purple');
+        });
+      });
+
+      // 4. Download feedback
+      var dlBtn = document.getElementById('download-hero-btn');
+      var dlFeedback = document.getElementById('download-feedback');
+      if (dlBtn && dlFeedback) {
+        dlBtn.addEventListener('click', function () {
+          dlFeedback.removeAttribute('hidden');
+        });
+      }
+
+      // 5. Interactive 3D tilt on hover for phone mockups
+      var phones = document.querySelectorAll('.phone-mockup');
+      phones.forEach(function (phone) {
+        phone.addEventListener('mousemove', function (e) {
+          var rect = phone.getBoundingClientRect();
+          var nx = (e.clientX - rect.left) / rect.width - 0.5;
+          var ny = (e.clientY - rect.top) / rect.height - 0.5;
+          var ry = (nx * 20).toFixed(2);
+          var rx = (-ny * 16).toFixed(2);
+          phone.style.transform = 'perspective(1100px) rotateY(' + ry + 'deg) rotateX(' + rx + 'deg) scale(1.03)';
+        });
+        phone.addEventListener('mouseleave', function () {
+          phone.style.transform = '';
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

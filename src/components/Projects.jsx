@@ -160,17 +160,32 @@ function ProjectCard({ project, index }) {
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-space-xs pt-space-xs">
-          {project.tags.map((tag) => (
-            <span
-              key={tag.label}
-              className={`rounded-full px-space-sm py-space-xs font-label-sm text-label-sm ${
-                tagTone[tag.tone] ?? tagTone.neutral
-              }`}
+        <div className="flex flex-wrap items-center justify-between gap-space-sm pt-space-xs">
+          <div className="flex flex-wrap gap-space-xs">
+            {project.tags.map((tag) => (
+              <span
+                key={tag.label}
+                className={`rounded-full px-space-sm py-space-xs font-label-sm text-label-sm ${
+                  tagTone[tag.tone] ?? tagTone.neutral
+                }`}
+              >
+                {tag.label}
+              </span>
+            ))}
+          </div>
+          {project.href && (
+            <a
+              href={project.href}
+              aria-label={`Ver landing de ${project.title}`}
+              className="group/cta inline-flex shrink-0 items-center gap-1.5 rounded-full bg-primary-container px-space-md py-space-xs font-label-lg text-label-lg text-on-primary-container shadow-lg shadow-primary-container/25 transition-colors duration-300 hover:bg-primary hover:text-on-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
-              {tag.label}
-            </span>
-          ))}
+              <span>Ver landing</span>
+              <Icon
+                name="arrow_forward"
+                className="text-base transition-transform duration-300 group-hover/cta:translate-x-0.5"
+              />
+            </a>
+          )}
         </div>
       </motion.article>
     </Reveal>

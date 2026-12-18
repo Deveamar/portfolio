@@ -47,6 +47,7 @@ export const mobileProjects = [
       "Aplicación de productividad y gestión visual de notas, tareas, y recordatorios. Herramientas integradas para facilitar el trabajo diario.",
     icon: "diamond",
     tone: "secondary",
+    href: asset("/spinel/"),
     images: [{ src: covers.spinel_home, alt: "Spinel App" },{ src: covers.spinel_tools, alt: "Spinel App" }],
     tags: [
       { label: "Flutter", tone: "primary" },
