@@ -159,6 +159,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .font-cycle-sans { font-family: "Instrument Sans", sans-serif; }
     .font-cycle-display { font-family: "Jost", sans-serif; }
     .font-cycle-courgette { font-family: "Courgette", cursive; }
+    .typing-pill {
+      display: inline-flex;
+      align-items: center;
+      height: calc(1lh + 0.25rem);
+    }
+    .typing-caret {
+      display: inline-block;
+      width: 2px;
+      height: 1.1em;
+      margin-left: 1px;
+      border-radius: 999px;
+      background: currentColor;
+      vertical-align: -0.18em;
+      position: relative;
+      animation: android-caret-blink 1.06s steps(1, end) infinite;
+    }
+    @keyframes android-caret-blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .typing-caret { animation: none; }
+    }
     .phone-mockup {
       position: relative;
       aspect-ratio: 1076 / 1628;
@@ -168,9 +191,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
     .phone-3d-right { transform: perspective(1100px) rotateY(-14deg) rotateX(5deg); }
     .phone-3d-left { transform: perspective(1100px) rotateY(14deg) rotateX(5deg); }
-    .phone-3d-companion { transform: perspective(1100px) rotateY(-20deg) rotateX(6deg) translateY(20px); }
     .phone-screen { position: absolute; top: 2.5%; bottom: 5.8%; left: 18.0%; right: 17.3%; border-radius: 11% / 5.5%; overflow: hidden; }
     .phone-frame-overlay { position: relative; z-index: 10; width: 100%; height: 100%; display: block; pointer-events: none; user-select: none; }
+    .faq-item summary { list-style: none; cursor: pointer; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item[open] .faq-chevron { transform: rotate(180deg); }
+    .faq-item[open] .faq-answer { animation: faq-reveal 180ms ease-out; }
+    @keyframes faq-reveal {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .faq-item[open] .faq-answer { animation: none; }
+    }
   </style>
 </head>
 <body class="min-h-[1024px] bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body transition-colors duration-surface-enter ease-surface-enter antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
@@ -178,16 +211,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <!-- Top Navigation -->
   <header class="sticky top-0 z-40 bg-light-surface/95 dark:bg-dark-surface/95 border-b border-light-outline-variant/40 dark:border-dark-outline-variant/40">
     <div class="max-w-6xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md">
-      <a href="#inicio" class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-dry-purple rounded-sm">
-        <span class="w-9 h-9 rounded-md bg-light-secondary dark:bg-dry-purple flex items-center justify-center text-light-on-secondary dark:text-light-on-primary">
-          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu_book</span>
-        </span>
-        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface tracking-tight">Spinel</span>
-      </a>
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../" aria-label="Volver al portafolio" title="Volver al portafolio" class="w-9 h-9 rounded-md bg-light-secondary dark:bg-dry-purple flex items-center justify-center text-light-on-secondary dark:text-light-on-primary transition-transform duration-state-change hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dry-purple">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        </a>
+        <a href="#inicio" class="focus-visible:outline focus-visible:outline-2 focus-visible:outline-dry-purple rounded-sm">
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface tracking-tight">Portfolio</span>
+        </a>
+      </div>
 
-      <nav aria-label="Navegación principal" class="hidden md:flex items-center gap-gutter-lg">
+      <nav aria-label="Navegación principal" class="hidden lg:flex items-center gap-gutter-lg">
         <a href="#funcionalidades" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">
           <span data-design-text-token="label-lg">Funcionalidades</span>
+        </a>
+        <a href="#entradas" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Entradas</span>
         </a>
         <a href="#personalizacion" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">
           <span data-design-text-token="label-lg">Personalización</span>
@@ -226,14 +264,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="max-w-6xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
         <!-- Hero Copy -->
         <div class="lg:col-span-6 flex flex-col items-start gap-gutter-lg">
-          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">
-            Spinel te da la
-            <span class="relative inline-block mx-1 px-2 py-0.5 rounded-sm bg-dry-purple-soft dark:bg-dark-secondary-container text-light-primary dark:text-dark-primary">
+          <h1 aria-label="Spinel te da la bienvenida" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+            <span class="block">Spinel te da la</span>
+            <span class="typing-pill relative mx-1 px-2 rounded-sm bg-dry-purple-soft dark:bg-dark-secondary-container text-light-primary dark:text-dark-primary">
               <!-- Left selection caret -->
               <span aria-hidden="true" class="absolute left-0 top-0 bottom-0 w-0.5 bg-dry-purple">
                 <span class="absolute -bottom-2.5 -left-1.5 w-3.5 h-3.5 rounded-full bg-dry-purple border-2 border-light-surface dark:border-dark-surface"></span>
               </span>
-              <span id="welcome-word" class="inline-block font-cycle-display font-bold not-italic transition-opacity duration-type-cycle ease-type-cycle">bienvenida</span>
+              <span class="whitespace-nowrap">
+                <span id="welcome-word" aria-hidden="true" class="inline-block font-cycle-display font-bold not-italic no-underline"></span><span id="welcome-caret" aria-hidden="true" class="typing-caret"></span>
+              </span>
               <!-- Right selection caret -->
               <span aria-hidden="true" class="absolute right-0 top-0 bottom-0 w-0.5 bg-dry-purple">
                 <span class="absolute -bottom-2.5 -right-1.5 w-3.5 h-3.5 rounded-full bg-dry-purple border-2 border-light-surface dark:border-dark-surface"></span>
@@ -265,19 +305,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
 
         <!-- Real Mobile Mockups -->
-        <div class="lg:col-span-6 flex items-center justify-center gap-gutter-md">
+        <div class="lg:col-span-6 flex items-center justify-center">
           <!-- Primary Phone Frame -->
-          <div class="phone-mockup phone-3d-right w-72 sm:w-80" data-base-ry="-14" data-base-rx="5">
+          <div class="phone-mockup phone-3d-right w-72 sm:w-96 lg:w-[26rem]" data-base-ry="-14" data-base-rx="5">
             <div class="phone-screen bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
-              <img id="hero-phone-primary" src="images/image_1.png" data-light-src="screens/light-20261217_112908.jpg" data-dark-src="screens/dark-20261217_234659.jpg" alt="Pantalla principal de Spinel mostrando la nota de bienvenida y pestañas" class="themed-phone-img w-full h-full object-cover object-top block">
-            </div>
-            <img src="images/image_2.png" alt aria-hidden="true" class="phone-frame-overlay">
-          </div>
-
-          <!-- Secondary Companion Phone Frame -->
-          <div class="hidden sm:block phone-mockup phone-3d-companion w-56" data-base-ry="-20" data-base-rx="6">
-            <div class="phone-screen bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
-              <img src="images/image_3.png" data-light-src="screens/light-20261217_113121.jpg" data-dark-src="screens/dark-20261217_234651.jpg" alt="Vista de entrada en Spinel con lista de tareas interactiva" class="themed-phone-img w-full h-full object-cover object-top block">
+              <img id="hero-phone-primary" src="images/image_1.png" data-light-src="screens/light-20261217_112908.jpg" data-dark-src="screens/dark-20261217_234659.jpg" alt="Pantalla principal de Spinel mostrando la nota de bienvenida y pestañas" class="themed-phone-img w-full h-full object-cover object-center block">
             </div>
             <img src="images/image_2.png" alt aria-hidden="true" class="phone-frame-overlay">
           </div>
@@ -290,9 +322,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="max-w-6xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
         <!-- Phone Preview -->
         <div class="lg:col-span-5 flex justify-center order-2 lg:order-1">
-          <div class="phone-mockup phone-3d-left w-72 sm:w-80" data-base-ry="14" data-base-rx="5">
+          <div class="phone-mockup phone-3d-left w-72 sm:w-96 lg:w-[24rem]" data-base-ry="14" data-base-rx="5">
             <div class="phone-screen bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
-              <img id="features-phone-img" src="images/image_1.png" data-light-src="screens/light-20261217_112908.jpg" data-dark-src="screens/dark-20261217_234659.jpg" alt="Vista de funcionalidades de Spinel" class="themed-phone-img w-full h-full object-cover object-top block">
+              <img id="features-phone-img" src="images/image_1.png" data-light-src="screens/light-20261217_112908.jpg" data-dark-src="screens/dark-20261217_234659.jpg" alt="Vista de funcionalidades de Spinel" class="themed-phone-img w-full h-full object-cover object-center block">
             </div>
             <img src="images/image_2.png" alt aria-hidden="true" class="phone-frame-overlay">
           </div>
@@ -355,10 +387,93 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
     </section>
 
+    <!-- SECTION 3: ENTRADAS -->
+    <section id="entradas" class="py-section-sm md:py-section-lg border-b border-light-outline-variant/30 dark:border-dark-outline-variant/30">
+      <div class="max-w-6xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary">Entradas</span>
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-6 h-6 px-gutter-sm rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm tabular-nums">
+                <span data-design-text-token="label-sm">5</span>
+              </span>
+            </div>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+              Cinco tipos de entrada para cada momento
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-prose">
+              Elige desde el botón flotante el formato exacto que necesitas: desde una nota rápida hasta dibujos a mano alzada o diagramas visuales.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-stretch">
+            <article class="h-full p-gutter-md rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 shadow-sm flex items-start gap-gutter-md">
+              <span class="w-11 h-11 rounded-md bg-light-surface-container dark:bg-dark-surface-container-high p-2.5 flex items-center justify-center shrink-0">
+                <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjxzdmcgZmlsbD0iIzczNkVGRSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgNDggNDgiIHdpZHRoPSIxNDQiIGhlaWdodD0iMTQ0Ij4NCiAgPHBhdGggZD0iTTM2IDVDMzQuMTMgNSAzMi4zNzE3ODEgNS43Mjg3ODEyIDMxLjA1MDc4MSA3LjA1MDc4MTJMOC45MTQwNjI1IDI5LjE4NTU0N0M4LjQ5NjA2MjUgMjkuNjA1NTQ3IDguMTg4MzkwNiAzMC4xMjgyNjYgOC4wMjUzOTA2IDMwLjY5NzI2Nkw1LjA1NjY0MDYgNDEuMDg3ODkxQzQuOTA3NjQwNiA0MS42MTE4OTEgNS4wNTM0NTMxIDQyLjE3NTU0NyA1LjQzOTQ1MzEgNDIuNTYwNTQ3QzUuNzI1NDUzMSA0Mi44NDU1NDcgNi4xMDcgNDMgNi41IDQzQzYuNjM4IDQzIDYuNzc2MTA5NCA0Mi45ODA0MDYgNi45MTIxMDk0IDQyLjk0MTQwNkwxNy4zMDI3MzQgMzkuOTc0NjA5QzE3Ljg3NTczNCAzOS44MTA2MDkgMTguMzk4NDUzIDM5LjUwMDAzMSAxOC44MTQ0NTMgMzkuMDgyMDMxTDM4LjM4ODY3MiAxOS41MDk3NjZMMzkuNzAzMTI1IDIwLjgyNjE3MkM0MC4wODgzMTcgMjEuMjEwOTYyIDQwLjA4OTIxNCAyMS43ODk2OTMgMzkuNzAzMTI1IDIyLjE3NTc4MUwzMi40Mzk0NTMgMjkuNDM5NDUzIEEgMS41MDAxNSAxLjUwMDE1IDAgMSAwIDM0LjU2MDU0NyAzMS41NjA1NDdMNDEuODI0MjE5IDI0LjI5Njg3NUM0My4zNTU3MzEgMjIuNzY1MzYzIDQzLjM1NTgyOCAyMC4yMzY0MDkgNDEuODI0MjE5IDE4LjcwNTA3OEw0MS44MjQyMTkgMTguNzAzMTI1TDQwLjUwOTc2NiAxNy4zODg2NzJMNDAuOTQ5MjE5IDE2Ljk0OTIxOUM0Mi4yNzEyMTkgMTUuNjI4MjE5IDQzIDEzLjg3IDQzIDEyQzQzIDEwLjEzIDQyLjI3MDIxOSA4LjM3MTc4MTIgNDAuOTQ5MjE5IDcuMDUwNzgxMkMzOS42MjcyMTkgNS43Mjg3ODEzIDM3Ljg3IDUgMzYgNSB6IiBmaWxsPSIjNzM2RUZFIiAvPg0KPC9zdmc+" alt aria-hidden="true" class="w-full h-full object-contain">
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Nota</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Crea una nota rápida con título y texto enriquecido.</p>
+              </div>
+            </article>
+
+            <article class="h-full p-gutter-md rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 shadow-sm flex items-start gap-gutter-md">
+              <span class="w-11 h-11 rounded-md bg-light-surface-container dark:bg-dark-surface-container-high p-2.5 flex items-center justify-center shrink-0">
+                <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjxzdmcgZmlsbD0iIzczNkVGRSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgNDggNDgiIHdpZHRoPSIxNDQiIGhlaWdodD0iMTQ0Ij4NCiAgPHBhdGggZD0iTTE2LjA0MTAxNiA0Ljk4MDQ2ODggQSAyLjAwMDIgMi4wMDAyIDAgMCAwIDE0LjY0MjU3OCA1LjUzMTI1TDkuNDUxMTcxOSAxMC4zMjQyMTlMNy4zMDA3ODEyIDguNDgyNDIxOSBBIDIuMDAwMiAyLjAwMDIgMCAxIDAgNC42OTkyMTg4IDExLjUxNzU3OEw4LjE5OTIxODggMTQuNTE3NTc4IEEgMi4wMDAyIDIuMDAwMiAwIDAgMCAxMC44NTc0MjIgMTQuNDY4NzVMMTcuMzU3NDIyIDguNDY4NzUgQSAyLjAwMDIgMi4wMDAyIDAgMCAwIDE2LjA0MTAxNiA0Ljk4MDQ2ODggeiBNIDIyIDggQSAyLjAwMDIgMi4wMDAyIDAgMSAwIDIyIDEyTDQyIDEyIEEgMi4wMDAyIDIuMDAwMiAwIDEgMCA0MiA4TDIyIDggeiBNIDE2LjA0MTAxNiAxOC40ODA0NjkgQSAyLjAwMDIgMi4wMDAyIDAgMCAwIDE0LjY0MjU3OCAxOS4wMzEyNUw5LjQ1MTE3MTkgMjMuODI0MjE5TDcuMzAwNzgxMiAyMS45ODI0MjIgQSAyLjAwMDIgMi4wMDAyIDAgMSAwIDQuNjk5MjE4OCAyNS4wMTc1NzhMOC4xOTkyMTg4IDI4LjAxNzU3OCBBIDIuMDAwMiAyLjAwMDIgMCAwIDAgMTAuODU3NDIyIDI3Ljk2ODc1TDE3LjM1NzQyMiAyMS45Njg3NSBBIDIuMDAwMiAyLjAwMDIgMCAwIDAgMTYuMDQxMDE2IDE4LjQ4MDQ2OSB6IE0gMjIgMjIgQSAyLjAwMDIgMi4wMDAyIDAgMSAwIDIyIDI2TDQyIDI2IEEgMi4wMDAyIDIuMDAwMiAwIDEgMCA0MiAyMkwyMiAyMiB6IE0gMTYuMDQxMDE2IDMxLjk4MDQ2OSBBIDIuMDAwMiAyLjAwMDIgMCAwIDAgMTQuNjQyNTc4IDMyLjUzMTI1TDkuNDUxMTcxOSAzNy4zMjQyMTlMNy4zMDA3ODEyIDM1LjQ4MjQyMiBBIDIuMDAwMiAyLjAwMDIgMCAxIDAgNC42OTkyMTg4IDM4LjUxNzU3OEw4LjE5OTIxODggNDEuNTE3NTc4IEEgMi4wMDAyIDIuMDAwMiAwIDAgMCAxMC44NTc0MjIgNDEuNDY4NzVMMTcuMzU3NDIyIDM1LjQ2ODc1IEEgMi4wMDAyIDIuMDAwMiAwIDAgMCAxNi4wNDEwMTYgMzEuOTgwNDY5IHogTSAyMiAzNiBBIDIuMDAwMiAyLjAwMDIgMCAxIDAgMjIgNDBMNDIgNDAgQSAyLjAwMDIgMi4wMDAyIDAgMSAwIDQyIDM2TDIyIDM2IHoiIGZpbGw9IiM3MzZFRkUiIC8+DQo8L3N2Zz4=" alt aria-hidden="true" class="w-full h-full object-contain">
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Tareas</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Organiza tus pendientes en una lista de tareas.</p>
+              </div>
+            </article>
+
+            <article class="sm:col-span-2 h-full p-gutter-md rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 shadow-sm flex items-start gap-gutter-md">
+              <span class="w-11 h-11 rounded-md bg-light-surface-container dark:bg-dark-surface-container-high p-2.5 flex items-center justify-center shrink-0">
+                <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjxzdmcgZmlsbD0iIzczNkVGRSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgNDggNDgiIHdpZHRoPSIxNDQiIGhlaWdodD0iMTQ0Ij4NCiAgPHBhdGggZD0iTTEwLjUgNkM4LjAzMjQ5OTEgNiA2IDguMDMyNDk5MSA2IDEwLjVMNiAzNy41QzYgMzkuOTY3NTAxIDguMDMyNDk5MSA0MiAxMC41IDQyTDI4IDQyTDI4IDMyLjVDMjggMjkuOTk2NTAxIDI5Ljk5NjUwMSAyOCAzMi41IDI4TDQyIDI4TDQyIDEwLjVDNDIgOC4wMzI0OTkxIDM5Ljk2NzUwMSA2IDM3LjUgNkwxMC41IDYgeiBNIDE1LjUgMTMuOTk4MDQ3TDMyLjUgMTMuOTk4MDQ3QzMzLjMyOCAxMy45OTgwNDcgMzQgMTQuNjcwMDQ3IDM0IDE1LjQ5ODA0N0MzNCAxNi4zMjYwNDcgMzMuMzI4IDE2Ljk5ODA0NyAzMi41IDE2Ljk5ODA0N0wxNS41IDE2Ljk5ODA0N0MxNC42NzIgMTYuOTk4MDQ3IDE0IDE2LjMyNjA0NyAxNCAxNS40OTgwNDdDMTQgMTQuNjcwMDQ3IDE0LjY3MiAxMy45OTgwNDcgMTUuNSAxMy45OTgwNDcgeiBNIDE1LjUgMjAuOTk4MDQ3TDI4LjUgMjAuOTk4MDQ3QzI5LjMyOCAyMC45OTgwNDcgMzAgMjEuNjcwMDQ3IDMwIDIyLjQ5ODA0N0MzMCAyMy4zMjYwNDcgMjkuMzI4IDIzLjk5ODA0NyAyOC41IDIzLjk5ODA0N0wxNS41IDIzLjk5ODA0N0MxNC42NzIgMjMuOTk4MDQ3IDE0IDIzLjMyNjA0NyAxNCAyMi40OTgwNDdDMTQgMjEuNjcwMDQ3IDE0LjY3MiAyMC45OTgwNDcgMTUuNSAyMC45OTgwNDcgeiBNIDMzIDMxQzMxLjg5NSAzMSAzMSAzMS44OTUgMzEgMzNMMzEgNDEuMTE5MTQxTDQxLjExOTE0MSAzMUwzMyAzMSB6IiBmaWxsPSIjNzM2RUZFIiAvPg0KPC9zdmc+" alt aria-hidden="true" class="w-full h-full object-contain">
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Entrada</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Combina texto, tareas, imágenes, audio, ubicaciones y códigos QR en una sola entrada.</p>
+              </div>
+            </article>
+
+            <article class="h-full p-gutter-md rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 shadow-sm flex items-start gap-gutter-md">
+              <span class="w-11 h-11 rounded-md bg-light-surface-container dark:bg-dark-surface-container-high p-2.5 flex items-center justify-center shrink-0">
+                <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjxzdmcgZmlsbD0iIzczNkVGRSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgNDggNDgiIHdpZHRoPSIxNDQiIGhlaWdodD0iMTQ0Ij4NCiAgPHBhdGggZD0iTTM3LjUgNEMzNyA0IDM2LjUzMzg1OSA0LjI0OTA2MjUgMzYuMjU1ODU5IDQuNjY0MDYyNUMzNS4zNzc4NTkgNS45NzIwNjI1IDMwLjk5OSAxMi42NTE4NDQgMzEgMTUuNzE0ODQ0QzMxIDE3LjUyNzg0NCAzMi4xNDczNTkgMTkuMzgxODU5IDMzLjQ0MzM1OSAyMC42MzA4NTlMMzIuMDA1ODU5IDM4LjIyNDYwOUMzMS45Mjk4NTkgMzkuNzQ0NjA5IDMyLjQ2NTY3MiA0MS4xODkwMTYgMzMuNTEzNjcyIDQyLjI5MTAxNkMzNC41NjI2NzIgNDMuMzkzMDE2IDM1Ljk3OSA0NCAzNy41IDQ0QzM5LjAyMSA0NCA0MC40MzYzNzUgNDMuMzkzMDE2IDQxLjQ4NDM3NSA0Mi4yOTEwMTZDNDIuNTMyMzc1IDQxLjE4ODAxNiA0My4wNjkyMzQgMzkuNzQzNzM0IDQyLjk5MDIzNCAzOC4xNzc3MzRMNDEuNTU0Njg4IDIwLjU5OTYwOUM0Mi42NTE2ODggMTkuNDgzNjA5IDQ0IDE3LjYxMTg0NCA0NCAxNS43MTQ4NDRDNDQgMTIuNjUxODQ0IDM5LjYyMzA5NCA1Ljk3MjA2MjUgMzguNzQ2MDk0IDQuNjY0MDYyNUMzOC40NjcwOTQgNC4yNDkwNjI1IDM4IDQgMzcuNSA0IHogTSAyMy41IDVDMTEuMjk0IDUgNCAxMy44OTcgNCAyMi41QzQgMjcuMTA3IDcuNDM1IDMxIDExLjUgMzFDMTMuMTM0IDMxIDE0Ljc3MDc5NyAzMC42NjQxODcgMTYuMjE2Nzk3IDMwLjM2NzE4OEMxNy4xMzY3OTcgMzAuMTc5MTg3IDE4LjAwNSAzMCAxOC41IDMwQzIwLjM2NyAzMCAyMC43NzY5MjIgMzAuODU4NDg0IDIxLjQxOTkyMiAzNC4yNzE0ODRDMjIuMDc0OTIyIDM3Ljc0NzQ4NCAyMy4wNjQxMjUgNDMgMzAuNTc4MTI1IDQzQzMwLjg2NzEyNSA0MyAzMS4xNjM4OTEgNDIuOTczNDA2IDMxLjQ2Mjg5MSA0Mi45NDE0MDZDMzAuNDM2ODkxIDQxLjU1MzQwNiAyOS45MjA3NjYgMzkuODc2MDQ3IDMwLjAwOTc2NiAzOC4xMjMwNDdMMzEuMzc2OTUzIDIxLjM1NzQyMkMyOS44NzQ5NTMgMTkuNjM4NDIyIDI5IDE3LjU4NDg0NCAyOSAxNS43MTQ4NDRDMjguOTk5IDEzLjQxMTg0NCAzMC43MzU1NzggOS44OTM1OTM3IDMyLjM5MjU3OCA3LjA1ODU5MzhDMjkuNjk3NTc4IDUuNzUzNTkzOCAyNi42ODkgNSAyMy41IDUgeiBNIDIyLjUgMTBDMjMuODgxIDEwIDI1IDExLjExOSAyNSAxMi41QzI1IDEzLjg4MSAyMy44ODEgMTUgMjIuNSAxNUMyMS4xMTkgMTUgMjAgMTMuODgxIDIwIDEyLjVDMjAgMTEuMTE5IDIxLjExOSAxMCAyMi41IDEwIHogTSAxNS41IDEyQzE2Ljg4MSAxMiAxOCAxMy4xMTkgMTggMTQuNUMxOCAxNS44ODEgMTYuODgxIDE3IDE1LjUgMTdDMTQuMTE5IDE3IDEzIDE1Ljg4MSAxMyAxNC41QzEzIDEzLjExOSAxNC4xMTkgMTIgMTUuNSAxMiB6IE0gMTEuNSAxOEMxMi44ODEgMTggMTQgMTkuMTE5IDE0IDIwLjVDMTQgMjEuODgxIDEyLjg4MSAyMyAxMS41IDIzQzEwLjExOSAyMyA5IDIxLjg4MSA5IDIwLjVDOSAxOS4xMTkgMTAuMTE5IDE4IDExLjUgMTggeiBNIDM2LjQyMzgyOCAyMUwzOC41NzYxNzIgMjFMMzguOTAyMzQ0IDI1TDM2LjA5NTcwMyAyNUwzNi40MjM4MjggMjEgeiIgZmlsbD0iIzczNkVGRSIgLz4NCjwvc3ZnPg==" alt aria-hidden="true" class="w-full h-full object-contain">
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Dibujo</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Dibuja a mano alzada y guarda tu creación como entrada.</p>
+              </div>
+            </article>
+
+            <article class="h-full p-gutter-md rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 shadow-sm flex items-start gap-gutter-md">
+              <span class="w-11 h-11 rounded-md bg-light-surface-container dark:bg-dark-surface-container-high p-2.5 flex items-center justify-center shrink-0">
+                <img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4NCjxzdmcgZmlsbD0iIzczNkVGRSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgNDggNDgiIHdpZHRoPSIxNDQiIGhlaWdodD0iMTQ0Ij4NCiAgPHBhdGggZD0iTTIxLjE5OTIxOSA0QzE4Ljg4MzIxOSA0IDE3IDUuODgzMjE4OCAxNyA4LjE5OTIxODhMMTcgMTMuODAwNzgxQzE3IDE2LjExNjc4MSAxOC44ODMyMTkgMTggMjEuMTk5MjE5IDE4TDIyLjUgMThMMjIuNSAyM0wxNSAyM0MxMi41MzI0OTkgMjMgMTAuNSAyNS4wMzI0OTkgMTAuNSAyNy41TDEwLjUgMzBMOS4xOTkyMTg4IDMwQzYuODgzMjE4OCAzMCA1IDMxLjg4MzIxOSA1IDM0LjE5OTIxOUw1IDM5LjgwMDc4MUM1IDQyLjExNjc4MSA2Ljg4MzIxODggNDQgOS4xOTkyMTg4IDQ0TDE0LjgwMDc4MSA0NEMxNy4xMTY3ODEgNDQgMTkgNDIuMTE2NzgxIDE5IDM5LjgwMDc4MUwxOSAzNC4xOTkyMTlDMTkgMzEuODgzMjE5IDE3LjExNjc4MSAzMCAxNC44MDA3ODEgMzBMMTMuNSAzMEwxMy41IDI3LjVDMTMuNSAyNi42NTM1MDEgMTQuMTUzNTAxIDI2IDE1IDI2TDMzIDI2QzMzLjg0NjQ5OSAyNiAzNC41IDI2LjY1MzUwMSAzNC41IDI3LjVMMzQuNSAzMEwzMy4xOTkyMTkgMzBDMzAuODgzMjE5IDMwIDI5IDMxLjg4MzIxOSAyOSAzNC4xOTkyMTlMMjkgMzkuODAwNzgxQzI5IDQyLjExNjc4MSAzMC44ODMyMTkgNDQgMzMuMTk5MjE5IDQ0TDM4LjgwMDc4MSA0NEM0MS4xMTY3ODEgNDQgNDMgNDIuMTE2NzgxIDQzIDM5LjgwMDc4MUw0MyAzNC4xOTkyMTlDNDMgMzEuODgzMjE5IDQxLjExNjc4MSAzMCAzOC44MDA3ODEgMzBMMzcuNSAzMEwzNy41IDI3LjVDMzcuNSAyNS4wMzI0OTkgMzUuNDY3NTAxIDIzIDMzIDIzTDI1LjUgMjNMMjUuNSAxOEwyNi44MDA3ODEgMThDMjkuMTE2NzgxIDE4IDMxIDE2LjExNjc4MSAzMSAxMy44MDA3ODFMMzEgOC4xOTkyMTg4QzMxIDUuODgzMjE4OCAyOS4xMTY3ODEgNCAyNi44MDA3ODEgNEwyMS4xOTkyMTkgNCB6IiBmaWxsPSIjNzM2RUZFIiAvPg0KPC9zdmc+" alt aria-hidden="true" class="w-full h-full object-contain">
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Diagrama</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Crea diagramas visuales y guárdalos como entrada.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="phone-mockup phone-3d-right w-72 sm:w-96 lg:w-[24rem]" data-base-ry="-14" data-base-rx="5">
+            <div class="phone-screen bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+              <img src="images/image_entradas.png" data-light-src="screens/light-20261218_113920.jpg" data-dark-src="screens/dark-20261218_113805.jpg" alt="Menú de tipos de entrada en Spinel: Nota, Tareas, Entrada, Dibujo y Diagrama" class="themed-phone-img w-full h-full object-cover object-center block">
+            </div>
+            <img src="images/image_2.png" alt aria-hidden="true" class="phone-frame-overlay">
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- SECTION 3: PERSONALIZACIÓN -->
     <section id="personalizacion" class="py-section-sm md:py-section-lg border-b border-light-outline-variant/30 dark:border-dark-outline-variant/30">
       <div class="max-w-6xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
-        <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+        <div class="lg:col-span-6 flex flex-col gap-gutter-lg order-1 lg:order-2">
           <div class="flex flex-col gap-gutter-sm">
             <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary">Personalización</span>
             <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
@@ -398,17 +513,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
         </div>
 
-        <div class="lg:col-span-6 flex items-center justify-center gap-gutter-md">
-          <div class="phone-mockup phone-3d-right w-72 sm:w-80" data-base-ry="-14" data-base-rx="5">
+        <div class="lg:col-span-6 flex items-center justify-center order-2 lg:order-1">
+          <div class="phone-mockup phone-3d-left w-72 sm:w-96 lg:w-[26rem]" data-base-ry="14" data-base-rx="5">
             <div class="phone-screen bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
-              <img src="images/image_4.png" data-light-src="screens/light-20261217_113205.jpg" data-dark-src="screens/dark-20261217_234253.jpg" alt="Editor de texto enriquecido de Spinel con selección y barra de formato" class="themed-phone-img w-full h-full object-cover object-top block">
-            </div>
-            <img src="images/image_2.png" alt aria-hidden="true" class="phone-frame-overlay">
-          </div>
-
-          <div class="hidden sm:block phone-mockup phone-3d-companion w-56" data-base-ry="-20" data-base-rx="6">
-            <div class="phone-screen bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
-              <img src="images/image_5.png" data-light-src="screens/light-20261217_113254.jpg" data-dark-src="screens/dark-20261217_234659.jpg" alt="Tarjeta de entrada en Spinel con palabra resaltada en amarillo" class="themed-phone-img w-full h-full object-cover object-top block">
+              <img src="images/image_4.png" data-light-src="screens/light-20261217_113205.jpg" data-dark-src="screens/dark-20261217_234253.jpg" alt="Editor de texto enriquecido de Spinel con selección y barra de formato" class="themed-phone-img w-full h-full object-cover object-center block">
             </div>
             <img src="images/image_2.png" alt aria-hidden="true" class="phone-frame-overlay">
           </div>
@@ -420,25 +528,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <section id="herramientas" class="py-section-sm md:py-section-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-outline-variant/30 dark:border-dark-outline-variant/30">
       <div class="max-w-6xl mx-auto px-page-margin flex flex-col gap-gutter-xl">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
-          <div class="lg:col-span-5 flex justify-center order-2 lg:order-1">
-            <div class="phone-mockup phone-3d-left w-72 sm:w-80" data-base-ry="14" data-base-rx="5">
+          <div class="lg:col-span-5 flex justify-center order-2">
+            <div class="phone-mockup phone-3d-right w-72 sm:w-96 lg:w-[24rem]" data-base-ry="-14" data-base-rx="5">
               <div class="phone-screen bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
-                <img src="images/image_6.png" data-light-src="screens/light-20261217_113232.jpg" data-dark-src="screens/dark-20261217_234308.jpg" alt="Pantalla de Herramientas integradas de Spinel" class="themed-phone-img w-full h-full object-cover object-top block">
+                <img src="images/image_6.png" data-light-src="screens/light-20261217_113232.jpg" data-dark-src="screens/dark-20261217_234308.jpg" alt="Pantalla de Herramientas integradas de Spinel" class="themed-phone-img w-full h-full object-cover object-center block">
               </div>
               <img src="images/image_2.png" alt aria-hidden="true" class="phone-frame-overlay">
             </div>
           </div>
 
-          <div class="lg:col-span-7 flex flex-col gap-gutter-md order-1 lg:order-2">
+          <div class="lg:col-span-7 flex flex-col gap-gutter-md order-1">
             <div class="flex items-center gap-gutter-sm">
               <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary">Herramientas</span>
-              <!-- COMPONENT: badge-numeric -->
-              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-6 h-6 px-gutter-sm rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm tabular-nums">
-                <span data-design-text-token="label-sm">11</span>
-              </span>
             </div>
             <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
-              11 utilidades prácticas listas dentro de tu cuaderno
+              11 utilidades prácticas en un mismo lugar
             </h2>
             <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-prose">
               Resuelve cálculos, escanea códigos, graba o transcribe audio y protege entradas sin instalar apps adicionales ni salir de Spinel.
@@ -452,7 +556,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="w-12 h-12 rounded-md bg-light-surface-container dark:bg-dark-surface-container-high p-2.5 flex items-center justify-center shrink-0">
                 <img src="images/image_7.png" alt aria-hidden="true" class="w-full h-full object-contain">
               </span>
-              <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-primary dark:text-dark-primary font-label text-label-sm">NUEVO</span>
             </div>
             <div class="flex flex-col gap-gutter-xs">
               <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Calculadora de porcentaje</h3>
@@ -465,7 +568,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="w-12 h-12 rounded-md bg-light-surface-container dark:bg-dark-surface-container-high p-2.5 flex items-center justify-center shrink-0">
                 <img src="images/image_8.png" alt aria-hidden="true" class="w-full h-full object-contain">
               </span>
-              <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-primary dark:text-dark-primary font-label text-label-sm">NUEVO</span>
             </div>
             <div class="flex flex-col gap-gutter-xs">
               <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Conversor de unidades</h3>
@@ -478,7 +580,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="w-12 h-12 rounded-md bg-light-surface-container dark:bg-dark-surface-container-high p-2.5 flex items-center justify-center shrink-0">
                 <img src="images/image_9.png" alt aria-hidden="true" class="w-full h-full object-contain">
               </span>
-              <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-primary dark:text-dark-primary font-label text-label-sm">NUEVO</span>
             </div>
             <div class="flex flex-col gap-gutter-xs">
               <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Contador de efectivo</h3>
@@ -491,7 +592,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="w-12 h-12 rounded-md bg-light-surface-container dark:bg-dark-surface-container-high p-2.5 flex items-center justify-center shrink-0">
                 <img src="images/image_10.png" alt aria-hidden="true" class="w-full h-full object-contain">
               </span>
-              <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-primary dark:text-dark-primary font-label text-label-sm">NUEVO</span>
             </div>
             <div class="flex flex-col gap-gutter-xs">
               <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Generador de contraseñas</h3>
@@ -504,7 +604,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="w-12 h-12 rounded-md bg-light-surface-container dark:bg-dark-surface-container-high p-2.5 flex items-center justify-center shrink-0">
                 <img src="images/image_11.png" alt aria-hidden="true" class="w-full h-full object-contain">
               </span>
-              <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-primary dark:text-dark-primary font-label text-label-sm">NUEVO</span>
             </div>
             <div class="flex flex-col gap-gutter-xs">
               <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Mapa de ubicaciones</h3>
@@ -517,7 +616,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="w-12 h-12 rounded-md bg-light-surface-container dark:bg-dark-surface-container-high p-2.5 flex items-center justify-center shrink-0">
                 <img src="images/image_12.png" alt aria-hidden="true" class="w-full h-full object-contain">
               </span>
-              <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-primary dark:text-dark-primary font-label text-label-sm">NUEVO</span>
             </div>
             <div class="flex flex-col gap-gutter-xs">
               <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Escáner QR</h3>
@@ -530,7 +628,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="w-12 h-12 rounded-md bg-light-surface-container dark:bg-dark-surface-container-high p-2.5 flex items-center justify-center shrink-0">
                 <img src="images/image_13.png" alt aria-hidden="true" class="w-full h-full object-contain">
               </span>
-              <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-primary dark:text-dark-primary font-label text-label-sm">NUEVO</span>
             </div>
             <div class="flex flex-col gap-gutter-xs">
               <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Escáner de códigos</h3>
@@ -543,7 +640,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="w-12 h-12 rounded-md bg-light-surface-container dark:bg-dark-surface-container-high p-2.5 flex items-center justify-center shrink-0">
                 <img src="images/image_14.png" alt aria-hidden="true" class="w-full h-full object-contain">
               </span>
-              <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-primary dark:text-dark-primary font-label text-label-sm">NUEVO</span>
             </div>
             <div class="flex flex-col gap-gutter-xs">
               <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Generador QR</h3>
@@ -556,7 +652,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="w-12 h-12 rounded-md bg-light-surface-container dark:bg-dark-surface-container-high p-2.5 flex items-center justify-center shrink-0">
                 <img src="images/image_15.png" alt aria-hidden="true" class="w-full h-full object-contain">
               </span>
-              <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-primary dark:text-dark-primary font-label text-label-sm">NUEVO</span>
             </div>
             <div class="flex flex-col gap-gutter-xs">
               <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Grabación de audio</h3>
@@ -569,7 +664,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="w-12 h-12 rounded-md bg-light-surface-container dark:bg-dark-surface-container-high p-2.5 flex items-center justify-center shrink-0">
                 <img src="images/image_16.png" alt aria-hidden="true" class="w-full h-full object-contain">
               </span>
-              <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-primary dark:text-dark-primary font-label text-label-sm">NUEVO</span>
             </div>
             <div class="flex flex-col gap-gutter-xs">
               <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Transcripción en tiempo real</h3>
@@ -582,7 +676,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="w-12 h-12 rounded-md bg-light-surface-container dark:bg-dark-surface-container-high p-2.5 flex items-center justify-center shrink-0">
                 <img src="images/image_17.png" alt aria-hidden="true" class="w-full h-full object-contain">
               </span>
-              <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-primary dark:text-dark-primary font-label text-label-sm">NUEVO</span>
             </div>
             <div class="flex flex-col gap-gutter-xs">
               <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Caja fuerte</h3>
@@ -598,7 +691,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="max-w-6xl mx-auto px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
         <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
           <div class="flex flex-col gap-gutter-sm">
-            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary">Configuración y privacidad</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary">Configuración</span>
             <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
               Control total sobre apariencia, entradas y seguridad
             </h2>
@@ -641,12 +734,224 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
 
         <div class="lg:col-span-6 flex justify-center">
-          <div class="phone-mockup phone-3d-right w-72 sm:w-80" data-base-ry="-14" data-base-rx="5">
+          <div class="phone-mockup phone-3d-right w-72 sm:w-96 lg:w-[24rem]" data-base-ry="-14" data-base-rx="5">
             <div class="phone-screen bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
-              <img id="settings-phone-img" src="images/image_18.png" data-light-src="screens/light-20261217_113243.jpg" data-dark-src="screens/dark-20261217_234617.jpg" alt="Pantalla de Configuración de Spinel mostrando Apariencia, Entradas y Seguridad" class="themed-phone-img w-full h-full object-cover object-top block">
+              <img id="settings-phone-img" src="images/image_18.png" data-light-src="screens/light-20261217_113243.jpg" data-dark-src="screens/dark-20261217_234617.jpg" alt="Pantalla de Configuración de Spinel mostrando Apariencia, Entradas y Seguridad" class="themed-phone-img w-full h-full object-cover object-center block">
             </div>
             <img src="images/image_2.png" alt aria-hidden="true" class="phone-frame-overlay">
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: Q&A -->
+    <section id="preguntas" aria-labelledby="preguntas-title" class="py-section-sm md:py-section-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-outline-variant/30 dark:border-dark-outline-variant/30">
+      <div class="max-w-4xl mx-auto px-page-margin flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary">Q&amp;A</span>
+          <h2 id="preguntas-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+            Preguntas frecuentes sobre Spinel
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-prose">
+            Quince respuestas rápidas sobre cómo usar tu cuaderno digital y algunos detalles que lo hacen especial.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <details class="faq-item rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 shadow-sm">
+            <summary class="flex items-start justify-between gap-gutter-md rounded-lg p-gutter-md md:p-gutter-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-dry-purple">
+              <span class="flex items-start gap-gutter-sm md:gap-gutter-md min-w-0">
+                <span class="inline-flex items-center justify-center min-w-6 h-6 mt-0.5 px-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm tabular-nums shrink-0" aria-hidden="true">01</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">¿Qué es Spinel y qué puedo guardar en él?</h3>
+              </span>
+              <span class="material-symbols-outlined faq-chevron text-title-lg text-light-primary dark:text-dark-primary transition-transform duration-300 shrink-0" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="faq-answer px-gutter-md md:px-gutter-lg pb-gutter-md md:pb-gutter-lg">
+              <p class="border-t border-light-outline-variant/30 dark:border-dark-outline-variant/30 pt-gutter-md font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">Spinel es tu cuaderno digital privado, ligero y sin conexión. Puedes guardar notas, tareas, imágenes, audio, ubicaciones y códigos en un mismo lugar, bajo tu control.</p>
+            </div>
+          </details>
+
+          <details class="faq-item rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 shadow-sm">
+            <summary class="flex items-start justify-between gap-gutter-md rounded-lg p-gutter-md md:p-gutter-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-dry-purple">
+              <span class="flex items-start gap-gutter-sm md:gap-gutter-md min-w-0">
+                <span class="inline-flex items-center justify-center min-w-6 h-6 mt-0.5 px-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm tabular-nums shrink-0" aria-hidden="true">02</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">¿Spinel funciona sin conexión a internet?</h3>
+              </span>
+              <span class="material-symbols-outlined faq-chevron text-title-lg text-light-primary dark:text-dark-primary transition-transform duration-300 shrink-0" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="faq-answer px-gutter-md md:px-gutter-lg pb-gutter-md md:pb-gutter-lg">
+              <p class="border-t border-light-outline-variant/30 dark:border-dark-outline-variant/30 pt-gutter-md font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">Sí. Spinel está pensado para trabajar sin conexión: tus notas, tareas y entradas quedan disponibles aunque no tengas red.</p>
+            </div>
+          </details>
+
+          <details class="faq-item rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 shadow-sm">
+            <summary class="flex items-start justify-between gap-gutter-md rounded-lg p-gutter-md md:p-gutter-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-dry-purple">
+              <span class="flex items-start gap-gutter-sm md:gap-gutter-md min-w-0">
+                <span class="inline-flex items-center justify-center min-w-6 h-6 mt-0.5 px-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm tabular-nums shrink-0" aria-hidden="true">03</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">¿Cuántos tipos de entrada puedo crear?</h3>
+              </span>
+              <span class="material-symbols-outlined faq-chevron text-title-lg text-light-primary dark:text-dark-primary transition-transform duration-300 shrink-0" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="faq-answer px-gutter-md md:px-gutter-lg pb-gutter-md md:pb-gutter-lg">
+              <p class="border-t border-light-outline-variant/30 dark:border-dark-outline-variant/30 pt-gutter-md font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">Cinco: Nota, Tareas, Entrada, Dibujo y Diagrama. Los eliges desde el botón flotante según lo que necesites en cada momento.</p>
+            </div>
+          </details>
+
+          <details class="faq-item rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 shadow-sm">
+            <summary class="flex items-start justify-between gap-gutter-md rounded-lg p-gutter-md md:p-gutter-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-dry-purple">
+              <span class="flex items-start gap-gutter-sm md:gap-gutter-md min-w-0">
+                <span class="inline-flex items-center justify-center min-w-6 h-6 mt-0.5 px-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm tabular-nums shrink-0" aria-hidden="true">04</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">¿Cuál es la diferencia entre Nota, Tareas y Entrada?</h3>
+              </span>
+              <span class="material-symbols-outlined faq-chevron text-title-lg text-light-primary dark:text-dark-primary transition-transform duration-300 shrink-0" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="faq-answer px-gutter-md md:px-gutter-lg pb-gutter-md md:pb-gutter-lg">
+              <p class="border-t border-light-outline-variant/30 dark:border-dark-outline-variant/30 pt-gutter-md font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">La Nota es rápida, con título y texto enriquecido; Tareas organiza pendientes en una lista; y Entrada combina varios contenidos en un solo espacio.</p>
+            </div>
+          </details>
+
+          <details class="faq-item rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 shadow-sm">
+            <summary class="flex items-start justify-between gap-gutter-md rounded-lg p-gutter-md md:p-gutter-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-dry-purple">
+              <span class="flex items-start gap-gutter-sm md:gap-gutter-md min-w-0">
+                <span class="inline-flex items-center justify-center min-w-6 h-6 mt-0.5 px-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm tabular-nums shrink-0" aria-hidden="true">05</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">¿Puedo combinar texto, imágenes, audio y códigos en una entrada?</h3>
+              </span>
+              <span class="material-symbols-outlined faq-chevron text-title-lg text-light-primary dark:text-dark-primary transition-transform duration-300 shrink-0" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="faq-answer px-gutter-md md:px-gutter-lg pb-gutter-md md:pb-gutter-lg">
+              <p class="border-t border-light-outline-variant/30 dark:border-dark-outline-variant/30 pt-gutter-md font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">Sí. Una Entrada puede reunir texto, listas de tareas, imágenes, grabaciones de audio, ubicaciones y códigos QR o de barras.</p>
+            </div>
+          </details>
+
+          <details class="faq-item rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 shadow-sm">
+            <summary class="flex items-start justify-between gap-gutter-md rounded-lg p-gutter-md md:p-gutter-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-dry-purple">
+              <span class="flex items-start gap-gutter-sm md:gap-gutter-md min-w-0">
+                <span class="inline-flex items-center justify-center min-w-6 h-6 mt-0.5 px-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm tabular-nums shrink-0" aria-hidden="true">06</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">¿Cómo cambio entre tema claro y tema oscuro?</h3>
+              </span>
+              <span class="material-symbols-outlined faq-chevron text-title-lg text-light-primary dark:text-dark-primary transition-transform duration-300 shrink-0" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="faq-answer px-gutter-md md:px-gutter-lg pb-gutter-md md:pb-gutter-lg">
+              <p class="border-t border-light-outline-variant/30 dark:border-dark-outline-variant/30 pt-gutter-md font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">En Configuración puedes elegir entre tema claro y tema oscuro con un solo toque, para leer y escribir cómodo de día o de noche.</p>
+            </div>
+          </details>
+
+          <details class="faq-item rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 shadow-sm">
+            <summary class="flex items-start justify-between gap-gutter-md rounded-lg p-gutter-md md:p-gutter-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-dry-purple">
+              <span class="flex items-start gap-gutter-sm md:gap-gutter-md min-w-0">
+                <span class="inline-flex items-center justify-center min-w-6 h-6 mt-0.5 px-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm tabular-nums shrink-0" aria-hidden="true">07</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">¿Qué puedo hacer con el editor de texto?</h3>
+              </span>
+              <span class="material-symbols-outlined faq-chevron text-title-lg text-light-primary dark:text-dark-primary transition-transform duration-300 shrink-0" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="faq-answer px-gutter-md md:px-gutter-lg pb-gutter-md md:pb-gutter-lg">
+              <p class="border-t border-light-outline-variant/30 dark:border-dark-outline-variant/30 pt-gutter-md font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">Aplica formato con un toque, reordena bloques de texto y listas de tareas, y resalta palabras clave con marcadores de color.</p>
+            </div>
+          </details>
+
+          <details class="faq-item rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 shadow-sm">
+            <summary class="flex items-start justify-between gap-gutter-md rounded-lg p-gutter-md md:p-gutter-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-dry-purple">
+              <span class="flex items-start gap-gutter-sm md:gap-gutter-md min-w-0">
+                <span class="inline-flex items-center justify-center min-w-6 h-6 mt-0.5 px-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm tabular-nums shrink-0" aria-hidden="true">08</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">¿Cómo organizo mis pendientes?</h3>
+              </span>
+              <span class="material-symbols-outlined faq-chevron text-title-lg text-light-primary dark:text-dark-primary transition-transform duration-300 shrink-0" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="faq-answer px-gutter-md md:px-gutter-lg pb-gutter-md md:pb-gutter-lg">
+              <p class="border-t border-light-outline-variant/30 dark:border-dark-outline-variant/30 pt-gutter-md font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">Crea una entrada de tipo Tareas y anota tus pendientes en una lista; también puedes incluir listas de tareas dentro de una Entrada.</p>
+            </div>
+          </details>
+
+          <details class="faq-item rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 shadow-sm">
+            <summary class="flex items-start justify-between gap-gutter-md rounded-lg p-gutter-md md:p-gutter-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-dry-purple">
+              <span class="flex items-start gap-gutter-sm md:gap-gutter-md min-w-0">
+                <span class="inline-flex items-center justify-center min-w-6 h-6 mt-0.5 px-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm tabular-nums shrink-0" aria-hidden="true">09</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">¿Spinel me deja dibujar o crear diagramas?</h3>
+              </span>
+              <span class="material-symbols-outlined faq-chevron text-title-lg text-light-primary dark:text-dark-primary transition-transform duration-300 shrink-0" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="faq-answer px-gutter-md md:px-gutter-lg pb-gutter-md md:pb-gutter-lg">
+              <p class="border-t border-light-outline-variant/30 dark:border-dark-outline-variant/30 pt-gutter-md font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">Sí. La entrada Dibujo es para crear a mano alzada y Diagrama sirve para plasmar ideas visuales y guardarlas como entrada.</p>
+            </div>
+          </details>
+
+          <details class="faq-item rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 shadow-sm">
+            <summary class="flex items-start justify-between gap-gutter-md rounded-lg p-gutter-md md:p-gutter-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-dry-purple">
+              <span class="flex items-start gap-gutter-sm md:gap-gutter-md min-w-0">
+                <span class="inline-flex items-center justify-center min-w-6 h-6 mt-0.5 px-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm tabular-nums shrink-0" aria-hidden="true">10</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">¿Qué herramientas vienen integradas?</h3>
+              </span>
+              <span class="material-symbols-outlined faq-chevron text-title-lg text-light-primary dark:text-dark-primary transition-transform duration-300 shrink-0" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="faq-answer px-gutter-md md:px-gutter-lg pb-gutter-md md:pb-gutter-lg">
+              <p class="border-t border-light-outline-variant/30 dark:border-dark-outline-variant/30 pt-gutter-md font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">11 utilidades: calculadora de porcentaje, conversor de unidades, contador de efectivo, generador de contraseñas, mapa de ubicaciones, escáner QR, escáner de códigos de barras, generador QR, grabación de audio, transcripción en tiempo real y caja fuerte.</p>
+            </div>
+          </details>
+
+          <details class="faq-item rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 shadow-sm">
+            <summary class="flex items-start justify-between gap-gutter-md rounded-lg p-gutter-md md:p-gutter-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-dry-purple">
+              <span class="flex items-start gap-gutter-sm md:gap-gutter-md min-w-0">
+                <span class="inline-flex items-center justify-center min-w-6 h-6 mt-0.5 px-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm tabular-nums shrink-0" aria-hidden="true">11</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">¿Puedo convertir mi voz en texto?</h3>
+              </span>
+              <span class="material-symbols-outlined faq-chevron text-title-lg text-light-primary dark:text-dark-primary transition-transform duration-300 shrink-0" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="faq-answer px-gutter-md md:px-gutter-lg pb-gutter-md md:pb-gutter-lg">
+              <p class="border-t border-light-outline-variant/30 dark:border-dark-outline-variant/30 pt-gutter-md font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">Sí. La transcripción en tiempo real convierte tu voz en texto y lo guarda como nota; además puedes grabar y administrar notas de voz.</p>
+            </div>
+          </details>
+
+          <details class="faq-item rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 shadow-sm">
+            <summary class="flex items-start justify-between gap-gutter-md rounded-lg p-gutter-md md:p-gutter-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-dry-purple">
+              <span class="flex items-start gap-gutter-sm md:gap-gutter-md min-w-0">
+                <span class="inline-flex items-center justify-center min-w-6 h-6 mt-0.5 px-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm tabular-nums shrink-0" aria-hidden="true">12</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">¿Puedo escanear y generar códigos?</h3>
+              </span>
+              <span class="material-symbols-outlined faq-chevron text-title-lg text-light-primary dark:text-dark-primary transition-transform duration-300 shrink-0" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="faq-answer px-gutter-md md:px-gutter-lg pb-gutter-md md:pb-gutter-lg">
+              <p class="border-t border-light-outline-variant/30 dark:border-dark-outline-variant/30 pt-gutter-md font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">Sí. Escanea códigos QR o de barras para guardar su valor en una nota, y crea tus propios códigos QR personalizados para guardarlos en una nota.</p>
+            </div>
+          </details>
+
+          <details class="faq-item rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 shadow-sm">
+            <summary class="flex items-start justify-between gap-gutter-md rounded-lg p-gutter-md md:p-gutter-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-dry-purple">
+              <span class="flex items-start gap-gutter-sm md:gap-gutter-md min-w-0">
+                <span class="inline-flex items-center justify-center min-w-6 h-6 mt-0.5 px-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm tabular-nums shrink-0" aria-hidden="true">13</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">¿Cómo protejo mis entradas privadas?</h3>
+              </span>
+              <span class="material-symbols-outlined faq-chevron text-title-lg text-light-primary dark:text-dark-primary transition-transform duration-300 shrink-0" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="faq-answer px-gutter-md md:px-gutter-lg pb-gutter-md md:pb-gutter-lg">
+              <p class="border-t border-light-outline-variant/30 dark:border-dark-outline-variant/30 pt-gutter-md font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">Usa la Caja fuerte para resguardar entradas y activa el bloqueo al iniciar para pedir contraseña o huella dactilar cada vez que abras Spinel.</p>
+            </div>
+          </details>
+
+          <details class="faq-item rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 shadow-sm">
+            <summary class="flex items-start justify-between gap-gutter-md rounded-lg p-gutter-md md:p-gutter-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-dry-purple">
+              <span class="flex items-start gap-gutter-sm md:gap-gutter-md min-w-0">
+                <span class="inline-flex items-center justify-center min-w-6 h-6 mt-0.5 px-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm tabular-nums shrink-0" aria-hidden="true">14</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">¿Spinel puede ayudarme con ubicaciones y rutas?</h3>
+              </span>
+              <span class="material-symbols-outlined faq-chevron text-title-lg text-light-primary dark:text-dark-primary transition-transform duration-300 shrink-0" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="faq-answer px-gutter-md md:px-gutter-lg pb-gutter-md md:pb-gutter-lg">
+              <p class="border-t border-light-outline-variant/30 dark:border-dark-outline-variant/30 pt-gutter-md font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">Sí. El mapa de ubicaciones visualiza los lugares que guardas y calcula rutas hasta ellos; también puedes guardar ubicaciones dentro de tus entradas.</p>
+            </div>
+          </details>
+
+          <details class="faq-item rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 shadow-sm">
+            <summary class="flex items-start justify-between gap-gutter-md rounded-lg p-gutter-md md:p-gutter-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-dry-purple">
+              <span class="flex items-start gap-gutter-sm md:gap-gutter-md min-w-0">
+                <span class="inline-flex items-center justify-center min-w-6 h-6 mt-0.5 px-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm tabular-nums shrink-0" aria-hidden="true">15</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">¿Puedo definir cómo se crean las nuevas entradas?</h3>
+              </span>
+              <span class="material-symbols-outlined faq-chevron text-title-lg text-light-primary dark:text-dark-primary transition-transform duration-300 shrink-0" aria-hidden="true">expand_more</span>
+            </summary>
+            <div class="faq-answer px-gutter-md md:px-gutter-lg pb-gutter-md md:pb-gutter-lg">
+              <p class="border-t border-light-outline-variant/30 dark:border-dark-outline-variant/30 pt-gutter-md font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">Sí. En Configuración puedes elegir el color de notas (Punto o Todo), fijar entradas nuevas automáticamente, protegerlas en la Caja fuerte y definir un título predeterminado.</p>
+            </div>
+          </details>
         </div>
       </div>
     </section>
@@ -673,7 +978,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
           <span data-design-text-token="label-lg">Volver al portafolio</span>
         </a>
-        <a href="#inicio" id="back-to-top-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-secondary dark:bg-dark-primary text-light-on-secondary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary dark:hover:bg-dark-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dry-purple">
+        <a href="#inicio" id="back-to-top-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-full bg-light-secondary dark:bg-dry-purple text-light-on-secondary dark:text-dark-on-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary dark:hover:bg-dark-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dry-purple">
           <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_upward</span>
           <span data-design-text-token="label-lg">Volver al principio</span>
         </a>
@@ -683,28 +988,69 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <script>
     (function () {
-      // 1. Cycling "bienvenida" style (font, weight, italic, underline, strikethrough) every 5 seconds
+      // 1. Typewriter "bienvenida": escribe 3 s, espera 5 s, borra 3 s y cambia de estilo
+      var WORD = 'bienvenida';
+      var TYPE_MS = 3000;
+      var HOLD_MS = 5000;
+      var DELETE_MS = 3000;
       var wordEl = document.getElementById('welcome-word');
-      var labelEl = document.getElementById('welcome-style-label');
+      var caretEl = document.getElementById('welcome-caret');
       var styles = [
-        { cls: 'font-cycle-display font-bold not-italic no-underline', desc: 'Jost · Bold' },
-        { cls: 'font-cycle-serif font-bold italic underline decoration-2 underline-offset-4', desc: 'Playfair Display · Bold Italic · Subrayado' },
-        { cls: 'font-cycle-mono font-bold not-italic line-through decoration-2', desc: 'Source Code Pro · Bold · Tachado' },
-        { cls: 'font-cycle-courgette font-normal not-italic no-underline', desc: 'Courgette · Regular' },
-        { cls: 'font-cycle-sans font-semibold italic underline decoration-2 underline-offset-4', desc: 'Instrument Sans · Italic · Subrayado' },
-        { cls: 'font-cycle-display font-bold not-italic line-through decoration-2', desc: 'Jost · Bold · Tachado' }
+        'font-cycle-display font-bold not-italic no-underline',
+        'font-cycle-serif font-bold italic underline decoration-2 underline-offset-4',
+        'font-cycle-mono font-bold not-italic line-through decoration-2',
+        'font-cycle-courgette font-normal not-italic no-underline',
+        'font-cycle-sans font-semibold italic underline decoration-2 underline-offset-4',
+        'font-cycle-display font-bold not-italic line-through decoration-2'
       ];
-      var idx = 0;
+      var styleIndex = 0;
+      var charIndex = 0;
 
-      setInterval(function () {
-        idx = (idx + 1) % styles.length;
-        if (wordEl) {
-          wordEl.className = 'inline-block transition-opacity duration-type-cycle ease-type-cycle ' + styles[idx].cls;
+      function setWordStyle() {
+        if (!wordEl) return;
+        wordEl.className = 'inline-block ' + styles[styleIndex];
+      }
+
+      function renderWord() {
+        if (wordEl) wordEl.textContent = WORD.slice(0, charIndex);
+      }
+
+      function typeStep() {
+        charIndex += 1;
+        renderWord();
+        if (charIndex < WORD.length) {
+          setTimeout(typeStep, TYPE_MS / (WORD.length - 1));
+        } else {
+          setTimeout(startDeleting, HOLD_MS);
         }
-        if (labelEl) {
-          labelEl.textContent = 'Estilo activo: ' + styles[idx].desc;
+      }
+
+      function startTyping() {
+        charIndex = 0;
+        setWordStyle();
+        renderWord();
+        if (caretEl) caretEl.hidden = false;
+        typeStep();
+      }
+
+      function deleteStep() {
+        charIndex -= 1;
+        renderWord();
+        if (charIndex > 0) {
+          setTimeout(deleteStep, DELETE_MS / (WORD.length - 1));
+        } else {
+          styleIndex = (styleIndex + 1) % styles.length;
+          startTyping();
         }
-      }, 5000);
+      }
+
+      function startDeleting() {
+        charIndex = WORD.length;
+        renderWord();
+        deleteStep();
+      }
+
+      if (wordEl) startTyping();
 
       // 2. Tema claro/oscuro sincronizado con el portafolio (clave deveamar-theme)
       var THEME_KEY = 'deveamar-theme';
