@@ -6,11 +6,11 @@ Incluye tema oscuro y claro con conmutador persistente.
 
 ## Sitio publicado
 
-GitHub Pages: <https://terminal99-en.github.io/deveamar-portfolio/>
+GitHub Pages: <https://deveamar.github.io/portfolio/>
 
 El despliegue lo hace `.github/workflows/deploy.yml` en cada push a `main`:
 compila con Vite y publica `dist` como artefacto de Pages (Source: GitHub
-Actions). El `base` de Vite es `/deveamar-portfolio/` en producción.
+Actions). El `base` de Vite es `/portfolio/` en producción.
 
 ## Scripts
 
@@ -26,7 +26,7 @@ npm run preview  # previsualizar el build
 El proyecto está bajo Git desde el commit inicial (`main`). `node_modules`,
 `dist` y los archivos locales (`.env*`) quedan excluidos por `.gitignore`.
 
-Remoto privado: <https://github.com/Terminal99-en/deveamar-portfolio>
+Remoto: <https://github.com/Deveamar/portfolio>
 
 ```bash
 git status
