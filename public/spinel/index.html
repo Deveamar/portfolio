@@ -139,7 +139,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,600;1,400;1,600&amp;family=Jost:ital,wght@0,600;0,700;1,600;1,700&amp;family=Playfair+Display:ital,wght@0,700;1,700&amp;family=Source+Code+Pro:ital,wght@0,600;0,700;1,600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Courgette&amp;family=Instrument+Sans:ital,wght@0,400;0,600;1,400;1,600&amp;family=Jost:ital,wght@0,600;0,700;1,600;1,700&amp;family=Playfair+Display:ital,wght@0,700;1,700&amp;family=Source+Code+Pro:ital,wght@0,600;0,700;1,600&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
   <style>
     .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
@@ -158,6 +158,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .font-cycle-mono { font-family: "Source Code Pro", monospace; }
     .font-cycle-sans { font-family: "Instrument Sans", sans-serif; }
     .font-cycle-display { font-family: "Jost", sans-serif; }
+    .font-cycle-courgette { font-family: "Courgette", cursive; }
     .phone-mockup {
       position: relative;
       aspect-ratio: 1076 / 1628;
@@ -682,14 +683,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <script>
     (function () {
-      // 1. Cycling "bienvenida" style (italic, bold, font family) every 10 seconds
+      // 1. Cycling "bienvenida" style (font, weight, italic, underline, strikethrough) every 5 seconds
       var wordEl = document.getElementById('welcome-word');
       var labelEl = document.getElementById('welcome-style-label');
       var styles = [
-        { cls: 'font-cycle-display font-bold not-italic', desc: 'Jost · Bold (cambia cada 10 s)' },
-        { cls: 'font-cycle-serif font-bold italic', desc: 'Playfair Display · Bold Italic (cambia cada 10 s)' },
-        { cls: 'font-cycle-mono font-bold not-italic', desc: 'Source Code Pro · Bold (cambia cada 10 s)' },
-        { cls: 'font-cycle-sans font-semibold italic', desc: 'Instrument Sans · Italic (cambia cada 10 s)' }
+        { cls: 'font-cycle-display font-bold not-italic no-underline', desc: 'Jost · Bold' },
+        { cls: 'font-cycle-serif font-bold italic underline decoration-2 underline-offset-4', desc: 'Playfair Display · Bold Italic · Subrayado' },
+        { cls: 'font-cycle-mono font-bold not-italic line-through decoration-2', desc: 'Source Code Pro · Bold · Tachado' },
+        { cls: 'font-cycle-courgette font-normal not-italic no-underline', desc: 'Courgette · Regular' },
+        { cls: 'font-cycle-sans font-semibold italic underline decoration-2 underline-offset-4', desc: 'Instrument Sans · Italic · Subrayado' },
+        { cls: 'font-cycle-display font-bold not-italic line-through decoration-2', desc: 'Jost · Bold · Tachado' }
       ];
       var idx = 0;
 
@@ -701,7 +704,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (labelEl) {
           labelEl.textContent = 'Estilo activo: ' + styles[idx].desc;
         }
-      }, 10000);
+      }, 5000);
 
       // 2. Tema claro/oscuro sincronizado con el portafolio (clave deveamar-theme)
       var THEME_KEY = 'deveamar-theme';
