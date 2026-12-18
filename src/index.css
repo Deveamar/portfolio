@@ -233,6 +233,15 @@ html.light {
   -webkit-font-smoothing: antialiased;
 }
 
+.ui-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+  vertical-align: middle;
+  fill: currentColor;
+}
+
 /* ——— Logos con color de marca: ajuste de contraste en tema oscuro ——— */
 .dark .logo-invert {
   filter: invert(1);

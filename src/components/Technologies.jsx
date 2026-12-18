@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { technologyGroups } from "../data";
-import { Icon, Reveal, SectionLabel } from "./ui";
+import { Icon, UiIcon, Reveal, SectionLabel } from "./ui";
 
 const toneIcon = {
   primary: "text-primary",
@@ -39,6 +39,11 @@ function TechCard({ technology }) {
             loading="lazy"
             decoding="async"
             className={`object-contain ${logoClass(technology.logo)}`}
+          />
+        ) : technology.icon === "open_in_new" ? (
+          <UiIcon
+            name="external"
+            className={`text-[28px] ${toneIcon[technology.tone]}`}
           />
         ) : (
           <Icon

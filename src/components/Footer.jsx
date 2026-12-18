@@ -1,4 +1,4 @@
-import { Icon } from "./ui";
+import { UiIcon } from "./ui";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -13,9 +13,9 @@ export default function Footer() {
           href="#inicio"
           className="group inline-flex items-center gap-space-sm rounded-full border border-hairline-strong bg-surface-container/70 px-space-lg py-space-sm font-label-lg text-label-lg text-on-surface transition-colors duration-300 hover:bg-surface-container-high"
         >
-          <Icon
-            name="arrow_upward"
-            className="text-[18px] transition-transform duration-300 group-hover:-translate-y-0.5"
+          <UiIcon
+            name="down"
+            className="rotate-180 text-[18px] transition-transform duration-300 group-hover:-translate-y-0.5"
           />
           <span>Inicio</span>
         </a>

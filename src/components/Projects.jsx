@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { motion, useReducedMotion, useSpring } from "framer-motion";
 import { mobileProjects, webProjects } from "../data";
-import { EASE, Icon, Reveal, SectionLabel } from "./ui";
+import { EASE, Icon, Reveal, SectionLabel, UiIcon } from "./ui";
 
 const tagTone = {
   primary: "bg-primary-container/30 text-primary",
@@ -176,13 +176,13 @@ function ProjectCard({ project, index }) {
           {project.href && (
             <a
               href={project.href}
-              aria-label={`Ver landing de ${project.title}`}
-              className="group/cta inline-flex shrink-0 items-center gap-1.5 rounded-full bg-primary-container px-space-md py-space-xs font-label-lg text-label-lg text-on-primary-container shadow-lg shadow-primary-container/25 transition-colors duration-300 hover:bg-primary hover:text-on-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              aria-label={`Ver más sobre ${project.title}`}
+              className="group/cta inline-flex shrink-0 items-center gap-1.5 font-label-lg text-label-lg text-primary transition-colors duration-300 hover:text-primary/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
-              <span>Ver landing</span>
-              <Icon
-                name="arrow_forward"
-                className="text-base transition-transform duration-300 group-hover/cta:translate-x-0.5"
+              <span>Ver más</span>
+              <UiIcon
+                name="right"
+                className="text-[18px] transition-transform duration-300 group-hover/cta:translate-x-0.5"
               />
             </a>
           )}

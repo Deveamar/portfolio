@@ -41,6 +41,16 @@ export default function App() {
     root.classList.toggle("dark", theme === "dark");
     root.style.colorScheme = theme;
 
+    const onStorage = (event) => {
+      if (
+        event.key === THEME_KEY &&
+        (event.newValue === "light" || event.newValue === "dark")
+      ) {
+        setTheme(event.newValue);
+      }
+    };
+    window.addEventListener("storage", onStorage);
+
     try {
       window.localStorage.setItem(THEME_KEY, theme);
     } catch {
@@ -51,17 +61,21 @@ export default function App() {
     if (meta) {
       meta.setAttribute("content", theme === "dark" ? "#10131c" : "#f7f6fc");
     }
+
+    return () => window.removeEventListener("storage", onStorage);
   }, [theme]);
 
-  function toggleTheme() {
-    setTheme((value) => (value === "dark" ? "light" : "dark"));
+  function changeTheme(nextTheme) {
+    if (nextTheme === "light" || nextTheme === "dark") {
+      setTheme(nextTheme);
+    }
   }
 
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-surface text-on-surface">
         <ScrollProgress />
-        <Header theme={theme} onToggleTheme={toggleTheme} />
+        <Header theme={theme} onChangeTheme={changeTheme} />
         <main className="w-full bg-surface pt-16">
           <Hero />
           <Projects />

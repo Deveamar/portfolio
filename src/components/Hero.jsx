@@ -7,7 +7,7 @@ import {
   useReducedMotion,
 } from "framer-motion";
 import HeroCollage from "./HeroCollage";
-import { Icon, EASE } from "./ui";
+import { Icon, UiIcon, EASE } from "./ui";
 import { metrics } from "../data";
 
 const container = {
@@ -108,8 +108,8 @@ export default function Hero() {
               className="group relative inline-flex items-center gap-space-sm overflow-hidden rounded-full bg-gradient-to-r from-primary-container to-secondary-container px-space-xl py-space-md font-label-lg text-label-lg text-on-primary-container shadow-lg shadow-primary-container/25 transition-shadow duration-300 hover:shadow-xl hover:shadow-primary-container/40"
             >
               <span className="relative z-10">Ver Proyectos</span>
-              <Icon
-                name="arrow_downward"
+              <UiIcon
+                name="down"
                 className="relative z-10 text-[20px] transition-transform duration-300 group-hover:translate-y-1"
               />
               <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-full" />
@@ -132,10 +132,17 @@ export default function Hero() {
                   transition={{ duration: 0.2 }}
                   className="flex items-center gap-space-sm"
                 >
-                  <Icon
-                    name={cvReady ? "check_circle" : "download"}
-                    className="text-[20px] text-primary"
-                  />
+                  {cvReady ? (
+                    <Icon
+                      name="check_circle"
+                      className="text-[20px] text-primary"
+                    />
+                  ) : (
+                    <UiIcon
+                      name="download"
+                      className="text-[20px] text-primary"
+                    />
+                  )}
                   <span>{cvReady ? "CV Listo" : "Descargar CV"}</span>
                 </motion.span>
               </AnimatePresence>

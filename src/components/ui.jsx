@@ -1,4 +1,5 @@
 import { motion, useReducedMotion } from "framer-motion";
+import { UI_ICON_PATHS } from "./uiIcons";
 
 export const EASE = [0.22, 1, 0.36, 1];
 
@@ -11,6 +12,24 @@ export function Icon({ name, className = "", ...rest }) {
     >
       {name}
     </span>
+  );
+}
+
+export function UiIcon({ name, className = "", ...rest }) {
+  const path = UI_ICON_PATHS[name];
+  if (!path) return null;
+
+  return (
+    <svg
+      aria-hidden="true"
+      focusable="false"
+      viewBox="0 0 48 48"
+      fill="currentColor"
+      className={`ui-icon ${className}`}
+      {...rest}
+    >
+      <path d={path} />
+    </svg>
   );
 }
 

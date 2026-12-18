@@ -5,7 +5,7 @@ import {
   useMotionValueEvent,
   useScroll,
 } from "framer-motion";
-import { Icon } from "./ui";
+import { Icon, UiIcon } from "./ui";
 import { asset } from "../data";
 
 const AVATARS = {
@@ -71,7 +71,7 @@ function useActiveSection(ids) {
   return active;
 }
 
-export default function Header({ theme, onToggleTheme }) {
+export default function Header({ theme, onChangeTheme }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const active = useActiveSection(SECTION_IDS);
@@ -174,31 +174,38 @@ export default function Header({ theme, onToggleTheme }) {
             Contacto
           </a>
 
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            aria-label={
-              theme === "dark" ? "Cambiar al tema claro" : "Cambiar al tema oscuro"
-            }
-            title={theme === "dark" ? "Tema claro" : "Tema oscuro"}
-            className="grid h-10 w-10 place-items-center rounded-full border border-hairline bg-surface-container/80 text-on-surface transition-colors duration-300 hover:bg-surface-container-high"
+          <div
+            role="group"
+            aria-label="Tema de la página"
+            className="inline-flex items-center rounded-full border border-hairline bg-surface-container/80 p-1 backdrop-blur-md"
           >
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.span
-                key={theme}
-                initial={{ opacity: 0, rotate: -90, scale: 0.6 }}
-                animate={{ opacity: 1, rotate: 0, scale: 1 }}
-                exit={{ opacity: 0, rotate: 90, scale: 0.6 }}
-                transition={{ duration: 0.22 }}
-                className="grid place-items-center"
-              >
-                <Icon
-                  name={theme === "dark" ? "light_mode" : "dark_mode"}
-                  className="text-[20px]"
-                />
-              </motion.span>
-            </AnimatePresence>
-          </button>
+            <button
+              type="button"
+              onClick={() => onChangeTheme("light")}
+              aria-label="Activar tema claro"
+              aria-pressed={theme === "light"}
+              className={`grid h-8 w-8 place-items-center rounded-full transition-colors duration-300 ${
+                theme === "light"
+                  ? "bg-surface-container-lowest text-on-surface shadow-sm"
+                  : "bg-transparent text-on-surface-variant hover:text-on-surface"
+              }`}
+            >
+              <UiIcon name="sun" className="text-[18px]" />
+            </button>
+            <button
+              type="button"
+              onClick={() => onChangeTheme("dark")}
+              aria-label="Activar tema oscuro"
+              aria-pressed={theme === "dark"}
+              className={`grid h-8 w-8 place-items-center rounded-full transition-colors duration-300 ${
+                theme === "dark"
+                  ? "bg-surface-container-high text-on-surface shadow-sm"
+                  : "bg-transparent text-on-surface-variant hover:text-on-surface"
+              }`}
+            >
+              <UiIcon name="moon" className="text-[18px]" />
+            </button>
+          </div>
 
           <button
             type="button"
