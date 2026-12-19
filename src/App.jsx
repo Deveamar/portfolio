@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { MotionConfig, motion, useScroll, useSpring } from "framer-motion";
+import { useIsMobile } from "./hooks/useMediaQuery";
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import Projects from "./components/Projects";
@@ -15,14 +16,7 @@ function getInitialTheme() {
   return document.documentElement.classList.contains("light") ? "light" : "dark";
 }
 
-function ScrollProgress() {
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 140,
-    damping: 26,
-    restDelta: 0.001,
-  });
-
+function ScrollProgressBar({ scaleX }) {
   return (
     <motion.div
       aria-hidden="true"
@@ -30,6 +24,27 @@ function ScrollProgress() {
       className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-gradient-to-r from-primary-container via-secondary to-tertiary"
     />
   );
+}
+
+function ScrollProgressDesktop() {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 140,
+    damping: 26,
+    restDelta: 0.001,
+  });
+
+  return <ScrollProgressBar scaleX={scaleX} />;
+}
+
+function ScrollProgressMobile() {
+  const { scrollYProgress } = useScroll();
+  return <ScrollProgressBar scaleX={scrollYProgress} />;
+}
+
+function ScrollProgress() {
+  const isMobile = useIsMobile();
+  return isMobile ? <ScrollProgressMobile /> : <ScrollProgressDesktop />;
 }
 
 export default function App() {

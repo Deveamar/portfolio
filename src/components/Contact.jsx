@@ -1,6 +1,8 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useInView, useReducedMotion } from "framer-motion";
 import { contactLinks } from "../data";
 import { UiIcon, Reveal, SectionLabel } from "./ui";
+import { useIsMobile } from "../hooks/useMediaQuery";
 
 const toneCircle = {
   primary: "bg-primary-container/25 text-primary",
@@ -11,20 +13,37 @@ const toneCircle = {
 
 export default function Contact() {
   const reduced = useReducedMotion();
+  const isMobile = useIsMobile();
+  const sectionRef = useRef(null);
+  const inView = useInView(sectionRef, { amount: 0.15 });
 
   return (
     <section
+      ref={sectionRef}
       id="contacto"
       className="relative w-full overflow-hidden py-space-xl lg:py-24"
     >
-      <motion.div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-32 -right-24 h-96 w-96 rounded-full bg-primary-container/15 blur-3xl"
-        animate={
-          reduced ? undefined : { opacity: [0.5, 0.9, 0.5], scale: [1, 1.1, 1] }
-        }
-        transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
-      />
+      {isMobile ? (
+        <div
+          aria-hidden="true"
+          className="hero-glow-primary pointer-events-none absolute -bottom-32 -right-24 h-96 w-96 rounded-full"
+        />
+      ) : (
+        <motion.div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-32 -right-24 h-96 w-96 rounded-full bg-primary-container/15 blur-3xl"
+          animate={
+            reduced || !inView
+              ? { opacity: 0.6, scale: 1 }
+              : { opacity: [0.5, 0.9, 0.5], scale: [1, 1.1, 1] }
+          }
+          transition={
+            reduced || !inView
+              ? { duration: 0.3 }
+              : { duration: 14, repeat: Infinity, ease: "easeInOut" }
+          }
+        />
+      )}
 
       <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-12">
         <Reveal className="flex max-w-3xl flex-col gap-space-lg">

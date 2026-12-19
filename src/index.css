@@ -368,6 +368,47 @@ html.light .text-gradient-animated {
   }
 }
 
+/* Resplandores estáticos para móvil (sin filtros de desenfoque) */
+.hero-glow-primary {
+  background: radial-gradient(
+    circle,
+    rgb(124 58 237 / 0.24) 0%,
+    rgb(124 58 237 / 0) 68%
+  );
+}
+
+.hero-glow-secondary {
+  background: radial-gradient(
+    circle,
+    rgb(5 102 217 / 0.18) 0%,
+    rgb(5 102 217 / 0) 68%
+  );
+}
+
+.mobile-collage-item {
+  margin-bottom: 0.5rem;
+}
+
+/* ——— Móvil: animaciones y filtros ligeros ——— */
+@media (max-width: 639px) {
+  .text-gradient-animated {
+    animation: none;
+    background-position: 35% 50%;
+  }
+
+  .hero-collage-track {
+    animation: none;
+    will-change: auto;
+  }
+
+  .backdrop-blur-md,
+  .backdrop-blur-xl,
+  .backdrop-blur-2xl {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

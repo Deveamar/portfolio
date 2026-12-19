@@ -94,10 +94,10 @@ export default function Header({ theme, onChangeTheme }) {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 border-b backdrop-blur-xl transition-all duration-500 ${
+      className={`fixed inset-x-0 top-0 z-50 border-b backdrop-blur-xl transition-all duration-500 max-sm:backdrop-blur-none ${
         scrolled
-          ? "border-hairline bg-surface/85 shadow-[0_12px_40px_rgba(0,0,0,0.18)]"
-          : "border-transparent bg-surface/50"
+          ? "border-hairline bg-surface/95 shadow-[0_12px_40px_rgba(0,0,0,0.18)] sm:bg-surface/85"
+          : "border-transparent bg-surface/80 sm:bg-surface/50"
       }`}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6 lg:px-12">
@@ -177,7 +177,7 @@ export default function Header({ theme, onChangeTheme }) {
           <div
             role="group"
             aria-label="Tema de la página"
-            className="inline-flex items-center rounded-full border border-hairline bg-surface-container/80 p-1 backdrop-blur-md"
+            className="inline-flex items-center rounded-full border border-hairline bg-surface-container/80 p-1 backdrop-blur-md max-sm:bg-surface-container/95 max-sm:backdrop-blur-none"
           >
             <button
               type="button"
@@ -229,7 +229,7 @@ export default function Header({ theme, onChangeTheme }) {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -10, scale: 0.98 }}
             transition={{ duration: 0.24, ease: "easeOut" }}
-            className="absolute inset-x-4 top-[calc(100%_+_0.5rem)] origin-top rounded-lg border border-hairline-strong bg-surface-container/95 p-3 shadow-2xl shadow-black/50 backdrop-blur-2xl md:hidden"
+            className="absolute inset-x-4 top-[calc(100%_+_0.5rem)] origin-top rounded-lg border border-hairline-strong bg-surface-container/95 p-3 shadow-2xl shadow-black/50 backdrop-blur-2xl max-sm:backdrop-blur-none md:hidden"
           >
             <div className="flex flex-col gap-1">
               {[...NAV_LINKS, { id: "contacto", label: "Contacto" }].map(

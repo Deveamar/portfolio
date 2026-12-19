@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { motion, useReducedMotion, useSpring } from "framer-motion";
 import { mobileProjects, webProjects } from "../data";
 import { EASE, Icon, Reveal, SectionLabel, UiIcon } from "./ui";
+import { useIsMobile } from "../hooks/useMediaQuery";
 
 const tagTone = {
   primary: "bg-primary-container/30 text-primary",
@@ -12,12 +13,14 @@ const tagTone = {
 
 function ProjectCard({ project, index }) {
   const reduced = useReducedMotion();
+  const isMobile = useIsMobile();
+  const noTilt = reduced || isMobile;
   const cardRef = useRef(null);
   const rotateX = useSpring(0, { stiffness: 140, damping: 18 });
   const rotateY = useSpring(0, { stiffness: 140, damping: 18 });
 
   function handlePointerMove(event) {
-    if (reduced || event.pointerType === "touch") return;
+    if (noTilt || event.pointerType === "touch") return;
 
     const element = cardRef.current;
     if (!element) return;
@@ -49,9 +52,9 @@ function ProjectCard({ project, index }) {
         ref={cardRef}
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
-        whileHover={reduced ? undefined : { y: -6 }}
+        whileHover={noTilt ? undefined : { y: -6 }}
         style={
-          reduced
+          noTilt
             ? undefined
             : { rotateX, rotateY, transformPerspective: 1200 }
         }

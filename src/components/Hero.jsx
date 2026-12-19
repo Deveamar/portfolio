@@ -121,7 +121,7 @@ export default function Hero() {
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
               transition={{ duration: 0.25, ease: EASE }}
-              className="inline-flex items-center gap-space-sm rounded-full bg-surface-container-high/80 px-space-xl py-space-md font-label-lg text-label-lg text-on-surface shadow-md backdrop-blur-md transition-colors duration-300 hover:bg-surface-bright"
+              className="inline-flex items-center gap-space-sm rounded-full bg-surface-container-high/80 px-space-xl py-space-md font-label-lg text-label-lg text-on-surface shadow-md backdrop-blur-md transition-colors duration-300 hover:bg-surface-bright max-sm:bg-surface-container-high/95 max-sm:backdrop-blur-none"
             >
               <AnimatePresence mode="wait" initial={false}>
                 <motion.span
