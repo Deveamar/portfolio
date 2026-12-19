@@ -370,7 +370,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <!-- COMPONENT: button-with-icon -->
             <button id="download-hero-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-secondary dark:bg-dry-purple text-light-on-secondary dark:text-dark-on-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary dark:hover:bg-dark-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dry-purple active:scale-95 shadow-md">
               <svg class="ui-icon text-title-lg" aria-hidden="true"><use href="#ui-icon-download"></use></svg>
-              <span data-design-text-token="label-lg">Descargar Spinel Notes</span>
+              <span data-design-text-token="label-lg">Descargar</span>
             </button>
 
             <a href="#funcionalidades" class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change hover:border-dry-purple">
@@ -1060,14 +1060,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <!-- FOOTER -->
   <footer class="py-section-sm bg-light-surface-container-low dark:bg-dark-surface-container-lowest">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-gutter-lg">
-      <div class="flex flex-col items-center sm:items-start gap-gutter-xs text-center sm:text-left">
-        <div class="flex items-center gap-gutter-sm">
-          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Spinel</span>
-          <span class="inline-flex items-center rounded-full bg-light-secondary dark:bg-dry-purple px-2.5 py-1 font-label text-label-sm text-light-on-secondary dark:text-dark-on-primary-container">Notes</span>
+      <div class="flex items-center gap-gutter-md">
+        <img src="images/spinel_app_icon.png" alt="" aria-hidden="true" width="1024" height="1024" class="h-[44.55px] w-[44.55px] shrink-0 object-contain" />
+        <div class="flex flex-col items-center sm:items-start gap-gutter-xs text-center sm:text-left">
+          <img src="images/spinel_notes_logo_claro.png" alt="Spinel Notes" width="528" height="104" class="h-[22.68px] w-auto dark:hidden" />
+          <img src="images/spinel_notes_logo_oscuro.png" alt="Spinel Notes" width="528" height="104" class="hidden h-[22.68px] w-auto dark:block" />
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            Tu cuaderno digital, a tu medida
+          </p>
         </div>
-        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
-          Tu cuaderno digital, a tu medida
-        </p>
       </div>
 
       <!-- COMPONENT: button-with-icon -->
