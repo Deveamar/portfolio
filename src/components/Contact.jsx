@@ -24,9 +24,19 @@ export default function Contact() {
       className="relative w-full overflow-hidden py-space-xl lg:py-24"
     >
       {isMobile ? (
-        <div
+        <motion.div
           aria-hidden="true"
           className="hero-glow-primary pointer-events-none absolute -bottom-32 -right-24 h-96 w-96 rounded-full"
+          animate={
+            reduced || !inView
+              ? { opacity: 0.6, scale: 1 }
+              : { opacity: [0.5, 0.9, 0.5], scale: [1, 1.1, 1] }
+          }
+          transition={
+            reduced || !inView
+              ? { duration: 0.3 }
+              : { duration: 14, repeat: Infinity, ease: "easeInOut" }
+          }
         />
       ) : (
         <motion.div

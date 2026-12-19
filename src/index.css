@@ -389,18 +389,8 @@ html.light .text-gradient-animated {
   margin-bottom: 0.5rem;
 }
 
-/* ——— Móvil: animaciones y filtros ligeros ——— */
+/* ——— Móvil: sin backdrop-filter (se mantienen las animaciones) ——— */
 @media (max-width: 639px) {
-  .text-gradient-animated {
-    animation: none;
-    background-position: 35% 50%;
-  }
-
-  .hero-collage-track {
-    animation: none;
-    will-change: auto;
-  }
-
   .backdrop-blur-md,
   .backdrop-blur-xl,
   .backdrop-blur-2xl {

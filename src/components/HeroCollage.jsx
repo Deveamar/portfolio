@@ -33,11 +33,6 @@ function buildTrack(order) {
 
 const tracks = ORDERS.map(buildTrack);
 
-// En móvil el collage es estático: 8 columnas compactas con 9 capturas cada una.
-const MOBILE_COLUMNS = ORDERS.map((order) =>
-  [...order, order[0]].map((index) => screens[index]),
-);
-
 function CollageCard({ shot, imageIndex, compact = false }) {
   return (
     <figure
@@ -60,7 +55,8 @@ function CollageCard({ shot, imageIndex, compact = false }) {
   );
 }
 
-function MobileCollage() {
+// En móvil se mantienen las 8 columnas compactas, ahora con movimiento continuo.
+function MobileCollage({ reduced }) {
   return (
     <div
       className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
@@ -68,13 +64,18 @@ function MobileCollage() {
     >
       <div className="absolute right-[-26%] top-1/2 h-[200vh] w-[150vw] -translate-y-1/2 rotate-[25deg]">
         <div className="grid h-full w-full grid-cols-8 items-start gap-2">
-          {MOBILE_COLUMNS.map((track, columnIndex) => (
+          {tracks.map((track, columnIndex) => (
             <div
               key={columnIndex}
               style={{ transform: `translateY(${COLUMN_OFFSETS[columnIndex]})` }}
               className="relative h-full min-w-0"
             >
-              <div className="flex flex-col">
+              <div
+                className={`hero-collage-track ${
+                  columnIndex % 2 === 0 ? "is-reverse" : ""
+                }`}
+                style={{ "--duration": `${58 + columnIndex * 9}s` }}
+              >
                 {track.map((shot, imageIndex) => (
                   <CollageCard
                     key={`${shot.id}-${imageIndex}`}
@@ -90,8 +91,20 @@ function MobileCollage() {
       </div>
 
       <div className="hero-veil absolute inset-0 z-10" />
-      <div className="hero-glow-primary absolute -left-24 -top-24 z-10 h-96 w-96 rounded-full" />
-      <div className="hero-glow-secondary absolute -right-24 top-1/3 z-10 h-[28rem] w-[28rem] rounded-full" />
+      <motion.div
+        className="hero-glow-primary absolute -left-24 -top-24 z-10 h-96 w-96 rounded-full"
+        animate={
+          reduced ? undefined : { opacity: [0.45, 0.8, 0.45], scale: [1, 1.08, 1] }
+        }
+        transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <motion.div
+        className="hero-glow-secondary absolute -right-24 top-1/3 z-10 h-[28rem] w-[28rem] rounded-full"
+        animate={
+          reduced ? undefined : { opacity: [0.35, 0.7, 0.35], scale: [1.05, 1, 1.05] }
+        }
+        transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
+      />
     </div>
   );
 }
@@ -178,7 +191,7 @@ export default function HeroCollage() {
   const reduced = useReducedMotion();
   const isMobile = useIsMobile();
 
-  if (isMobile) return <MobileCollage />;
+  if (isMobile) return <MobileCollage reduced={reduced} />;
 
   return <DesktopCollage reduced={reduced} />;
 }
