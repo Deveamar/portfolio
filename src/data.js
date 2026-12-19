@@ -42,7 +42,7 @@ export const mobileProjects = [
   },
   {
     id: "spinel",
-    title: "Spinel",
+    title: "Spinel Notes",
     description:
       "Aplicación de productividad y gestión visual de notas, tareas, y recordatorios. Herramientas integradas para facilitar el trabajo diario.",
     icon: "diamond",

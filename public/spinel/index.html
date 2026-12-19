@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="es" class="scroll-smooth"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Spinel — Tu cuaderno digital sin conexión</title>
+  <title>Spinel Notes — Tu cuaderno digital sin conexión</title>
   <meta name="theme-color" content="#10131C">
   <script>
     // Hereda el tema del portafolio (misma clave de localStorage) antes del primer pintado.
@@ -298,7 +298,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span data-design-text-token="label-lg">Funcionalidades</span>
         </a>
         <a href="#entradas" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">
-          <span data-design-text-token="label-lg">Entradas</span>
+          <span data-design-text-token="label-lg">Contenido</span>
         </a>
         <a href="#personalizacion" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">
           <span data-design-text-token="label-lg">Personalización</span>
@@ -312,7 +312,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </nav>
 
       <div class="flex items-center gap-gutter-sm shrink-0">
-        <!-- Theme Toggle matching Spinel's own Sun/Moon segmented pill -->
+        <!-- Theme Toggle matching Spinel Notes Sun/Moon segmented pill -->
         <div role="group" aria-label="Tema de la página" class="inline-flex items-center p-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60">
           <button id="theme-light-btn" type="button" aria-label="Activar tema claro" aria-pressed="true" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-light-surface-container-lowest dark:bg-transparent text-light-on-surface dark:text-dark-on-surface-variant shadow-sm dark:shadow-none transition-colors duration-state-change">
             <svg class="ui-icon text-title-lg" aria-hidden="true"><use href="#ui-icon-sun"></use></svg>
@@ -323,7 +323,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
 
         <!-- COMPONENT: button-with-icon -->
-        <a href="#descargar" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" aria-label="Descargar Spinel" title="Descargar Spinel" class="max-[319px]:hidden inline-flex items-center justify-center gap-gutter-sm w-11 h-11 sm:w-auto sm:h-auto sm:px-gutter-md sm:py-gutter-sm rounded-full bg-light-secondary dark:bg-dry-purple text-light-on-secondary dark:text-dark-on-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary dark:hover:bg-dark-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dry-purple">
+        <a href="#descargar" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" aria-label="Descargar Spinel Notes" title="Descargar Spinel Notes" class="max-[319px]:hidden inline-flex items-center justify-center gap-gutter-sm w-11 h-11 sm:w-auto sm:h-auto sm:px-gutter-md sm:py-gutter-sm rounded-full bg-light-secondary dark:bg-dry-purple text-light-on-secondary dark:text-dark-on-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary dark:hover:bg-dark-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dry-purple">
           <svg class="ui-icon text-title-lg" aria-hidden="true"><use href="#ui-icon-download"></use></svg>
           <span class="hidden sm:inline" data-design-text-token="label-lg">Descargar</span>
         </a>
@@ -334,7 +334,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <nav aria-label="Secciones" class="lg:hidden border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 py-1.5 flex items-center gap-2 overflow-x-auto no-scrollbar">
         <a href="#funcionalidades" class="inline-flex items-center h-9 px-3.5 rounded-full whitespace-nowrap bg-light-surface-container dark:bg-dark-surface-container font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Funcionalidades</a>
-        <a href="#entradas" class="inline-flex items-center h-9 px-3.5 rounded-full whitespace-nowrap bg-light-surface-container dark:bg-dark-surface-container font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Entradas</a>
+        <a href="#entradas" class="inline-flex items-center h-9 px-3.5 rounded-full whitespace-nowrap bg-light-surface-container dark:bg-dark-surface-container font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Contenido</a>
         <a href="#personalizacion" class="inline-flex items-center h-9 px-3.5 rounded-full whitespace-nowrap bg-light-surface-container dark:bg-dark-surface-container font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Personalización</a>
         <a href="#herramientas" class="inline-flex items-center h-9 px-3.5 rounded-full whitespace-nowrap bg-light-surface-container dark:bg-dark-surface-container font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Herramientas</a>
         <a href="#configuracion" class="inline-flex items-center h-9 px-3.5 rounded-full whitespace-nowrap bg-light-surface-container dark:bg-dark-surface-container font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Configuración</a>
@@ -349,8 +349,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
         <!-- Hero Copy -->
         <div class="lg:col-span-6 flex flex-col items-start gap-gutter-lg">
-          <h1 aria-label="Spinel te da la bienvenida" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">
-            <span class="block">Spinel te da la</span>
+          <h1 aria-label="Spinel Notes te da la bienvenida" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+            <span class="block">Spinel Notes te da la</span>
             <span class="typing-pill relative px-2 rounded-sm bg-dry-purple-soft dark:bg-dark-secondary-container text-light-primary dark:text-dark-primary">
               <!-- Left selection caret -->
               <span aria-hidden="true" class="typing-handle typing-handle-left"></span>
@@ -370,7 +370,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <!-- COMPONENT: button-with-icon -->
             <button id="download-hero-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-secondary dark:bg-dry-purple text-light-on-secondary dark:text-dark-on-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary dark:hover:bg-dark-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dry-purple active:scale-95 shadow-md">
               <svg class="ui-icon text-title-lg" aria-hidden="true"><use href="#ui-icon-download"></use></svg>
-              <span data-design-text-token="label-lg">Descargar Spinel</span>
+              <span data-design-text-token="label-lg">Descargar Spinel Notes</span>
             </button>
 
             <a href="#funcionalidades" class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change hover:border-dry-purple">
@@ -381,7 +381,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <p id="download-feedback" hidden class="font-label text-label-lg text-light-primary dark:text-dark-primary flex items-center gap-gutter-sm">
             <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
-            <span>Spinel v1.0 para Android (APK) listo para instalar sin conexión.</span>
+            <span>Spinel Notes v1.0 para Android (APK) listo para instalar sin conexión.</span>
           </p>
         </div>
 
@@ -390,7 +390,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <!-- Primary Phone Frame -->
           <div class="phone-mockup phone-3d-right w-[19.8rem] sm:w-[26.4rem] lg:w-[28.6rem]" data-base-ry="-14" data-base-rx="5">
             <div class="phone-screen bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
-              <img id="hero-phone-primary" src="images/image_1.png" data-light-src="screens/light-20261217_112908.jpg" data-dark-src="screens/dark-20261217_234659.jpg" alt="Pantalla principal de Spinel mostrando la nota de bienvenida y pestañas" class="themed-phone-img w-full h-full object-cover object-center block">
+              <img id="hero-phone-primary" src="images/image_1.png" data-light-src="screens/light-20261217_112908.jpg" data-dark-src="screens/dark-20261217_234659.jpg" alt="Pantalla principal de Spinel Notes mostrando la nota de bienvenida y pestañas" class="themed-phone-img w-full h-full object-cover object-center block">
             </div>
             <img src="images/image_2.png" alt aria-hidden="true" class="phone-frame-overlay">
           </div>
@@ -405,7 +405,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="lg:col-span-5 flex justify-center order-2 lg:order-1">
           <div class="phone-mockup phone-3d-left w-[19.8rem] sm:w-[26.4rem] lg:w-[26.4rem]" data-base-ry="14" data-base-rx="5">
             <div class="phone-screen bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
-              <img id="features-phone-img" src="images/image_1.png" data-light-src="screens/light-20261217_112908.jpg" data-dark-src="screens/dark-20261217_234659.jpg" alt="Vista de funcionalidades de Spinel" class="themed-phone-img w-full h-full object-cover object-center block">
+              <img id="features-phone-img" src="images/image_1.png" data-light-src="screens/light-20261217_112908.jpg" data-dark-src="screens/dark-20261217_234659.jpg" alt="Vista de funcionalidades de Spinel Notes" class="themed-phone-img w-full h-full object-cover object-center block">
             </div>
             <img src="images/image_2.png" alt aria-hidden="true" class="phone-frame-overlay">
           </div>
@@ -416,7 +416,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="flex flex-col gap-gutter-sm">
             <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary">Funcionalidades</span>
             <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
-              Todo tu cuaderno organizado sin depender de internet
+              Todo tu cuaderno organizado localmente.
             </h2>
             <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-prose">
               Centraliza notas rápidas, listas de tareas, grabaciones de audio, imágenes, ubicaciones y códigos QR. Toca cada vista para verla en el teléfono.
@@ -454,7 +454,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </p>
             </button>
 
-            <button type="button" data-feature-light-src="screens/light-20261217_113106.jpg" data-feature-dark-src="screens/dark-20261217_234211.jpg" data-feature-alt="Papelera de reciclaje en Spinel" class="feature-tab text-left h-full p-gutter-md sm:p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 hover:border-dry-purple flex flex-col gap-gutter-xs transition-colors duration-state-change">
+            <button type="button" data-feature-light-src="screens/light-20261217_113106.jpg" data-feature-dark-src="screens/dark-20261217_234211.jpg" data-feature-alt="Papelera de reciclaje en Spinel Notes" class="feature-tab text-left h-full p-gutter-md sm:p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 hover:border-dry-purple flex flex-col gap-gutter-xs transition-colors duration-state-change">
               <div class="flex items-center gap-gutter-sm">
                 <svg class="ui-icon text-title-lg text-dry-purple" aria-hidden="true"><use href="#ui-icon-trash"></use></svg>
                 <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Papelera</span>
@@ -464,7 +464,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </p>
             </button>
 
-            <button type="button" data-feature-light-src="screens/safebox_light.jpeg" data-feature-dark-src="screens/safebox_dark.jpeg" data-feature-alt="Caja fuerte con nota protegida en Spinel" class="feature-tab text-left h-full p-gutter-md sm:p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 hover:border-dry-purple flex flex-col gap-gutter-xs transition-colors duration-state-change">
+            <button type="button" data-feature-light-src="screens/safebox_light.jpeg" data-feature-dark-src="screens/safebox_dark.jpeg" data-feature-alt="Caja fuerte con nota protegida en Spinel Notes" class="feature-tab text-left h-full p-gutter-md sm:p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 hover:border-dry-purple flex flex-col gap-gutter-xs transition-colors duration-state-change">
               <div class="flex items-center gap-gutter-sm">
                 <svg class="ui-icon text-title-lg text-dry-purple" aria-hidden="true"><use href="#ui-icon-safe"></use></svg>
                 <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Caja fuerte</span>
@@ -474,7 +474,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </p>
             </button>
 
-            <button type="button" data-feature-light-src="screens/reminder_light.jpeg" data-feature-dark-src="screens/reminder_dark.jpeg" data-feature-alt="Recordatorio con fecha, hora y repetición en Spinel" class="feature-tab text-left h-full p-gutter-md sm:p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 hover:border-dry-purple flex flex-col gap-gutter-xs transition-colors duration-state-change">
+            <button type="button" data-feature-light-src="screens/reminder_light.jpeg" data-feature-dark-src="screens/reminder_dark.jpeg" data-feature-alt="Recordatorio con fecha, hora y repetición en Spinel Notes" class="feature-tab text-left h-full p-gutter-md sm:p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 hover:border-dry-purple flex flex-col gap-gutter-xs transition-colors duration-state-change">
               <div class="flex items-center gap-gutter-sm">
                 <svg class="ui-icon text-title-lg text-dry-purple" aria-hidden="true"><use href="#ui-icon-clock"></use></svg>
                 <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Recordatorio</span>
@@ -493,9 +493,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
         <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
           <div class="flex flex-col gap-gutter-sm">
-            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary">Entradas</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary">Contenido</span>
             <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
-              Cinco tipos de entrada para cada momento
+              De notas a diagramas
             </h2>
             <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-prose">
               Elige desde el botón flotante el formato exacto que necesitas: desde una nota rápida hasta dibujos a mano alzada o diagramas visuales.
@@ -558,7 +558,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="lg:col-span-5 flex justify-center">
           <div class="phone-mockup phone-3d-right w-[19.8rem] sm:w-[26.4rem] lg:w-[26.4rem]" data-base-ry="-14" data-base-rx="5">
             <div class="phone-screen bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
-              <img src="images/image_entradas.png" data-light-src="screens/light-20261218_113920.jpg" data-dark-src="screens/dark-20261218_113805.jpg" alt="Menú de tipos de entrada en Spinel: Nota, Tareas, Entrada, Dibujo y Diagrama" class="themed-phone-img w-full h-full object-cover object-center block">
+              <img src="images/image_entradas.png" data-light-src="screens/light-20261218_113920.jpg" data-dark-src="screens/dark-20261218_113805.jpg" alt="Menú de tipos de entrada en Spinel Notes: Nota, Tareas, Entrada, Dibujo y Diagrama" class="themed-phone-img w-full h-full object-cover object-center block">
             </div>
             <img src="images/image_2.png" alt aria-hidden="true" class="phone-frame-overlay">
           </div>
@@ -610,25 +610,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </ul>
             </article>
 
-            <!-- COMPONENT: card-elevated -->
-            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-md sm:p-gutter-lg rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant/50 dark:border-dark-outline-variant/50 shadow-sm flex items-start gap-gutter-md">
-              <span class="w-10 h-10 shrink-0 rounded-md bg-note-gold-soft dark:bg-dark-tertiary-container text-light-on-tertiary-container dark:text-dark-on-tertiary-container flex items-center justify-center">
-                <svg class="ui-icon text-title-lg" aria-hidden="true"><use href="#ui-icon-palette"></use></svg>
-              </span>
-              <div class="flex flex-col gap-gutter-xs">
-                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Colores de nota y resaltados</h3>
-                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                  Asigna un color a cada entrada y decide si verlo como un punto discreto o en toda la tarjeta, además de subrayar palabras clave en amarillo.
-                </p>
-              </div>
-            </article>
           </div>
         </div>
 
         <div class="lg:col-span-6 flex items-center justify-center order-2 lg:order-1">
           <div class="phone-mockup phone-3d-left w-[19.8rem] sm:w-[26.4rem] lg:w-[28.6rem]" data-base-ry="14" data-base-rx="5">
             <div class="phone-screen bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
-              <img src="images/image_4.png" data-light-src="screens/light-20261217_113205.jpg" data-dark-src="screens/dark-20261217_234253.jpg" alt="Editor de texto enriquecido de Spinel con selección y barra de formato" class="themed-phone-img w-full h-full object-cover object-center block">
+              <img src="images/image_4.png" data-light-src="screens/light-20261217_113205.jpg" data-dark-src="screens/dark-20261217_234253.jpg" alt="Editor de texto enriquecido de Spinel Notes con selección y barra de formato" class="themed-phone-img w-full h-full object-cover object-center block">
             </div>
             <img src="images/image_2.png" alt aria-hidden="true" class="phone-frame-overlay">
           </div>
@@ -643,7 +631,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div class="lg:col-span-5 flex justify-center order-2">
             <div class="phone-mockup phone-3d-right w-[19.8rem] sm:w-[26.4rem] lg:w-[26.4rem]" data-base-ry="-14" data-base-rx="5">
               <div class="phone-screen bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
-                <img src="images/image_6.png" data-light-src="screens/light-20261217_113232.jpg" data-dark-src="screens/dark-20261217_234308.jpg" alt="Pantalla de Herramientas integradas de Spinel" class="themed-phone-img w-full h-full object-cover object-center block">
+                <img src="images/image_6.png" data-light-src="screens/light-20261217_113232.jpg" data-dark-src="screens/dark-20261217_234308.jpg" alt="Pantalla de Herramientas integradas de Spinel Notes" class="themed-phone-img w-full h-full object-cover object-center block">
               </div>
               <img src="images/image_2.png" alt aria-hidden="true" class="phone-frame-overlay">
             </div>
@@ -657,7 +645,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               11 utilidades prácticas en un mismo lugar
             </h2>
             <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-prose">
-              Resuelve cálculos, escanea códigos, graba o transcribe audio y protege entradas sin instalar apps adicionales ni salir de Spinel.
+              Resuelve cálculos, escanea códigos, graba o transcribe audio y protege entradas sin instalar apps adicionales ni salir de Spinel Notes.
             </p>
           </div>
         </div>
@@ -808,7 +796,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               Control total sobre apariencia, entradas y seguridad
             </h2>
             <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-prose">
-              Ajusta cómo se comporta Spinel al crear nuevas notas y protege tus apuntes privados con biometría o contraseña.
+              Ajusta cómo se comporta Spinel Notes al crear nuevas notas y protege tus apuntes privados con biometría o contraseña.
             </p>
           </div>
 
@@ -839,7 +827,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Seguridad</h3>
               </div>
               <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
-                Activa el bloqueo al iniciar para pedir contraseña o huella dactilar cada vez que abras Spinel.
+                Activa el bloqueo al iniciar para pedir contraseña o huella dactilar cada vez que abras Spinel Notes.
               </p>
             </div>
           </div>
@@ -848,7 +836,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="lg:col-span-6 flex justify-center">
           <div class="phone-mockup phone-3d-right w-[19.8rem] sm:w-[26.4rem] lg:w-[26.4rem]" data-base-ry="-14" data-base-rx="5">
             <div class="phone-screen bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
-              <img id="settings-phone-img" src="images/image_18.png" data-light-src="screens/light-20261217_113243.jpg" data-dark-src="screens/dark-20261217_234617.jpg" alt="Pantalla de Configuración de Spinel mostrando Apariencia, Entradas y Seguridad" class="themed-phone-img w-full h-full object-cover object-center block">
+              <img id="settings-phone-img" src="images/image_18.png" data-light-src="screens/light-20261217_113243.jpg" data-dark-src="screens/dark-20261217_234617.jpg" alt="Pantalla de Configuración de Spinel Notes mostrando Apariencia, Entradas y Seguridad" class="themed-phone-img w-full h-full object-cover object-center block">
             </div>
             <img src="images/image_2.png" alt aria-hidden="true" class="phone-frame-overlay">
           </div>
@@ -862,7 +850,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="flex flex-col gap-gutter-sm">
           <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary">Q&amp;A</span>
           <h2 id="preguntas-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance">
-            Preguntas frecuentes sobre Spinel
+            Preguntas frecuentes sobre Spinel Notes
           </h2>
           <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-prose">
             Quince respuestas rápidas sobre cómo usar tu cuaderno digital y algunos detalles que lo hacen especial.
@@ -874,12 +862,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <summary class="flex items-start justify-between gap-gutter-md rounded-lg p-gutter-md md:p-gutter-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-dry-purple">
               <span class="flex items-start gap-gutter-sm md:gap-gutter-md min-w-0">
                 <span class="inline-flex items-center justify-center min-w-6 h-6 mt-0.5 px-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm tabular-nums shrink-0" aria-hidden="true">01</span>
-                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">¿Qué es Spinel y qué puedo guardar en él?</h3>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">¿Qué es Spinel Notes y qué puedo guardar en él?</h3>
               </span>
               <svg class="ui-icon faq-chevron text-title-lg text-light-primary dark:text-dark-primary transition-transform duration-300 shrink-0" aria-hidden="true"><use href="#ui-icon-expand-arrow"></use></svg>
             </summary>
             <div class="faq-answer px-gutter-md md:px-gutter-lg pb-gutter-md md:pb-gutter-lg">
-              <p class="border-t border-light-outline-variant/30 dark:border-dark-outline-variant/30 pt-gutter-md font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">Spinel es tu cuaderno digital privado, ligero y sin conexión. Puedes guardar notas, tareas, imágenes, audio, ubicaciones y códigos en un mismo lugar, bajo tu control.</p>
+              <p class="border-t border-light-outline-variant/30 dark:border-dark-outline-variant/30 pt-gutter-md font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">Spinel Notes es tu cuaderno digital privado, ligero y sin conexión. Puedes guardar notas, tareas, imágenes, audio, ubicaciones y códigos en un mismo lugar, bajo tu control.</p>
             </div>
           </details>
 
@@ -887,12 +875,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <summary class="flex items-start justify-between gap-gutter-md rounded-lg p-gutter-md md:p-gutter-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-dry-purple">
               <span class="flex items-start gap-gutter-sm md:gap-gutter-md min-w-0">
                 <span class="inline-flex items-center justify-center min-w-6 h-6 mt-0.5 px-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm tabular-nums shrink-0" aria-hidden="true">02</span>
-                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">¿Spinel funciona sin conexión a internet?</h3>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">¿Spinel Notes funciona sin conexión a internet?</h3>
               </span>
               <svg class="ui-icon faq-chevron text-title-lg text-light-primary dark:text-dark-primary transition-transform duration-300 shrink-0" aria-hidden="true"><use href="#ui-icon-expand-arrow"></use></svg>
             </summary>
             <div class="faq-answer px-gutter-md md:px-gutter-lg pb-gutter-md md:pb-gutter-lg">
-              <p class="border-t border-light-outline-variant/30 dark:border-dark-outline-variant/30 pt-gutter-md font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">Sí. Spinel está pensado para trabajar sin conexión: tus notas, tareas y entradas quedan disponibles aunque no tengas red.</p>
+              <p class="border-t border-light-outline-variant/30 dark:border-dark-outline-variant/30 pt-gutter-md font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">Sí. Spinel Notes está pensado para trabajar sin conexión: tus notas, tareas y entradas quedan disponibles aunque no tengas red.</p>
             </div>
           </details>
 
@@ -978,7 +966,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <summary class="flex items-start justify-between gap-gutter-md rounded-lg p-gutter-md md:p-gutter-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-dry-purple">
               <span class="flex items-start gap-gutter-sm md:gap-gutter-md min-w-0">
                 <span class="inline-flex items-center justify-center min-w-6 h-6 mt-0.5 px-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm tabular-nums shrink-0" aria-hidden="true">09</span>
-                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">¿Spinel me deja dibujar o crear diagramas?</h3>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">¿Spinel Notes me deja dibujar o crear diagramas?</h3>
               </span>
               <svg class="ui-icon faq-chevron text-title-lg text-light-primary dark:text-dark-primary transition-transform duration-300 shrink-0" aria-hidden="true"><use href="#ui-icon-expand-arrow"></use></svg>
             </summary>
@@ -1035,7 +1023,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <svg class="ui-icon faq-chevron text-title-lg text-light-primary dark:text-dark-primary transition-transform duration-300 shrink-0" aria-hidden="true"><use href="#ui-icon-expand-arrow"></use></svg>
             </summary>
             <div class="faq-answer px-gutter-md md:px-gutter-lg pb-gutter-md md:pb-gutter-lg">
-              <p class="border-t border-light-outline-variant/30 dark:border-dark-outline-variant/30 pt-gutter-md font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">Usa la Caja fuerte para resguardar entradas y activa el bloqueo al iniciar para pedir contraseña o huella dactilar cada vez que abras Spinel.</p>
+              <p class="border-t border-light-outline-variant/30 dark:border-dark-outline-variant/30 pt-gutter-md font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">Usa la Caja fuerte para resguardar entradas y activa el bloqueo al iniciar para pedir contraseña o huella dactilar cada vez que abras Spinel Notes.</p>
             </div>
           </details>
 
@@ -1043,7 +1031,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <summary class="flex items-start justify-between gap-gutter-md rounded-lg p-gutter-md md:p-gutter-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-dry-purple">
               <span class="flex items-start gap-gutter-sm md:gap-gutter-md min-w-0">
                 <span class="inline-flex items-center justify-center min-w-6 h-6 mt-0.5 px-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm tabular-nums shrink-0" aria-hidden="true">14</span>
-                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">¿Spinel puede ayudarme con ubicaciones y rutas?</h3>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">¿Spinel Notes puede ayudarme con ubicaciones y rutas?</h3>
               </span>
               <svg class="ui-icon faq-chevron text-title-lg text-light-primary dark:text-dark-primary transition-transform duration-300 shrink-0" aria-hidden="true"><use href="#ui-icon-expand-arrow"></use></svg>
             </summary>
@@ -1074,13 +1062,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-gutter-lg">
       <div class="flex flex-col items-center sm:items-start gap-gutter-xs text-center sm:text-left">
         <div class="flex items-center gap-gutter-sm">
-          <span class="w-7 h-7 rounded-sm bg-light-secondary dark:bg-dry-purple flex items-center justify-center text-light-on-secondary dark:text-light-on-primary">
-            <span class="material-symbols-outlined text-label-lg" aria-hidden="true">menu_book</span>
-          </span>
           <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Spinel</span>
+          <span class="inline-flex items-center rounded-full bg-light-secondary dark:bg-dry-purple px-2.5 py-1 font-label text-label-sm text-light-on-secondary dark:text-dark-on-primary-container">Notes</span>
         </div>
         <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
-          Tu cuaderno digital privado, ligero y sin conexión.
+          Tu cuaderno digital, a tu medida
         </p>
       </div>
 
